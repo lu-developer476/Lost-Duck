@@ -27,3 +27,9 @@ form.setup-form{display:flex;flex-direction:column;gap:16px;width:100%;margin:0}
 .setup-choice input:checked+span{border-color:var(--coral);background:#fff0e9}
 .setup-choice input:focus-visible+span{outline:3px solid rgba(255,118,95,.25);outline-offset:2px}
 .setup-submit{width:100%;min-height:46px;margin:0!important}
+
+
+/* Shared modal dimensions and entry-point styling. */
+.sound-dialog{width:510px;height:460px;min-height:460px;max-height:none;overflow:visible}
+.modal .setup-dialog,.dialog.setup-dialog{width:560px;height:620px;min-height:620px;max-height:none;overflow:visible;padding:34px 36px;border-radius:28px}
+.setup-dialog>.eyebrow{margin-bottom:13px}
