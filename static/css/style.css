@@ -33,3 +33,7 @@ form.setup-form{display:flex;flex-direction:column;gap:16px;width:100%;margin:0}
 .sound-dialog{width:510px;height:460px;min-height:460px;max-height:none;overflow:visible}
 .modal .setup-dialog,.dialog.setup-dialog{width:560px;height:620px;min-height:620px;max-height:none;overflow:visible;padding:34px 36px;border-radius:28px}
 .setup-dialog>.eyebrow{margin-bottom:13px}
+
+
+/* Close control parity with Baby Otter setup dialog. */
+.setup-dialog .close{right:18px;top:12px;border:0;border-radius:0;background:none;color:var(--ink);font-size:31px;width:auto;height:auto;padding:0;line-height:1}
