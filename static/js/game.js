@@ -1,41 +1,6 @@
 const $ = (q) => document.querySelector(q);
 
-function enableGuideTouchScroll(element){
-  let lastY=0,lastTime=0,velocity=0,dragging=false,frame=0;
-  const stopMomentum=()=>{if(frame)cancelAnimationFrame(frame);frame=0;velocity=0;};
-  const momentum=()=>{
-    element.scrollTop+=velocity*16;
-    velocity*=.94;
-    const max=element.scrollHeight-element.clientHeight;
-    if(Math.abs(velocity)>.15&&element.scrollTop>0&&element.scrollTop<max){frame=requestAnimationFrame(momentum);}
-    else{frame=0;velocity=0;}
-  };
-  element.addEventListener('touchstart',event=>{
-    if(event.touches.length!==1||element.scrollHeight<=element.clientHeight+1){dragging=false;return;}
-    stopMomentum();
-    lastY=event.touches[0].clientY;
-    lastTime=performance.now();
-    dragging=true;
-  },{passive:true});
-  element.addEventListener('touchmove',event=>{
-    if(!dragging||event.touches.length!==1)return;
-    const now=performance.now(),y=event.touches[0].clientY,delta=lastY-y,elapsed=Math.max(1,now-lastTime);
-    element.scrollTop+=delta;
-    velocity=delta/elapsed;
-    lastY=y;
-    lastTime=now;
-    if(event.cancelable)event.preventDefault();
-  },{passive:false});
-  const finish=()=>{
-    if(!dragging)return;
-    dragging=false;
-    if(Math.abs(velocity)>.08)frame=requestAnimationFrame(momentum);
-    else velocity=0;
-  };
-  element.addEventListener('touchend',finish,{passive:true});
-  element.addEventListener('touchcancel',()=>{dragging=false;stopMomentum();},{passive:true});
-}
-document.querySelectorAll('.guide-dialog').forEach(enableGuideTouchScroll);
+
 function closeModal(el){if(!el)return;if(el.id==='game')stopGame();el.classList.remove('show');el.setAttribute('aria-hidden','true');if(el.id==='game')document.body.classList.remove('game-open');}
 const modal=(id)=>{closeModal($('.modal.show'));const el=$('#'+id);el.classList.add('show');el.setAttribute('aria-hidden','false');const dialog=el.querySelector('.dialog');if(dialog)requestAnimationFrame(()=>{dialog.scrollTop=0;});if(id==='game')document.body.classList.add('game-open');};
 document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',()=>modal(b.dataset.modal)));document.querySelectorAll('.close').forEach(b=>b.addEventListener('click',()=>closeModal(b.closest('.modal'))));document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m)}));
