@@ -5,5 +5,25 @@
 
 .sound-button{width:40px;height:40px;border:0;border-radius:13px;background:#e7f3f1;color:var(--ink);font:900 21px Nunito;cursor:pointer;transition:transform .2s,background .2s}.sound-button:hover,.sound-button:focus-visible{background:#d5f2f0;transform:translateY(-2px)}.sound-button.is-muted{color:#658197;background:#f0e8d7}.sound-dialog{max-width:510px}.sound-intro{margin:-10px 0 22px;color:#628095;font-size:14px;font-weight:700;line-height:1.45}.sound-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid #d9e8e6;cursor:pointer}.sound-toggle b,.sound-toggle small{display:block}.sound-toggle b{font-size:15px;font-weight:900}.sound-toggle small{margin-top:3px;color:#658197;font-size:12px;font-weight:700}.sound-toggle input{position:absolute;opacity:0}.sound-toggle i{position:relative;width:46px;height:27px;flex:none;border-radius:99px;background:#bdd7d4;transition:.2s}.sound-toggle i:after{content:'';position:absolute;top:4px;left:4px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(23,58,94,.3);transition:.2s}.sound-toggle input:checked+i{background:var(--mint)}.sound-toggle input:checked+i:after{transform:translateX(19px)}.sound-toggle input:focus-visible+i{outline:3px solid rgba(255,118,95,.4);outline-offset:3px}.sound-range{display:block;margin:2px 0 16px;font-size:13px;font-weight:900}.sound-range span{display:flex;justify-content:space-between;font-weight:900}.sound-range output{color:#218d85}.sound-range input{width:100%;margin-top:9px;accent-color:var(--coral)}.sound-preview{margin-top:5px;width:100%}
 
-/* Desktop-only setup modal: shared dimensions, without internal scrolling. */
-.modal .setup-dialog{width:560px;min-height:620px;height:auto;max-height:none;overflow:visible;display:flex;flex-direction:column;justify-content:center}
+
+/* Shared setup modal layout — Lost Duck palette. */
+.modal .setup-dialog,dialog.setup-dialog{width:560px;height:620px;min-height:620px;max-height:none;overflow:visible;padding:34px 36px;border-radius:28px}
+.setup-dialog h2{font:800 40px/1 'Baloo 2';letter-spacing:-1px;margin:0 0 18px}
+form.setup-form{display:flex;flex-direction:column;gap:16px;width:100%;margin:0}
+.setup-name{display:block;min-width:0}
+.setup-name label{display:block;margin:0 0 6px;font-size:14px;font-weight:900}
+.setup-name input{display:block;width:100%;height:44px;margin:0;padding:10px 13px;border:2px solid #d9e8e6;border-radius:12px;background:#fff;color:var(--ink);font:800 15px Nunito;outline:none}
+.setup-name input:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,118,95,.15)}
+.setup-name small{display:block;margin-top:5px;color:#658197;font-size:11px;font-weight:700}
+.setup-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;min-width:0}
+.setup-group{min-width:0;margin:0!important;padding:0;border:0}
+.setup-group legend{font-weight:900;margin:0 0 9px;padding:0;font-size:14px}
+.setup-choice-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.setup-choice{display:block;position:relative;min-width:0;margin:0;cursor:pointer}
+.setup-choice input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.setup-choice span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:43px;padding:8px 7px;border:2px solid #d9e8e6;border-radius:12px;background:#fff;text-align:center;color:var(--ink);font-size:12px;font-weight:900;line-height:1.2}
+.setup-choice span b{display:block;font-size:13px}
+.setup-choice span small{display:block;margin-top:3px;color:#658197;font-size:10px;font-weight:700;line-height:1.2}
+.setup-choice input:checked+span{border-color:var(--coral);background:#fff0e9}
+.setup-choice input:focus-visible+span{outline:3px solid rgba(255,118,95,.25);outline-offset:2px}
+.setup-submit{width:100%;min-height:46px;margin:0!important}
