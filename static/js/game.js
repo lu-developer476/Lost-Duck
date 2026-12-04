@@ -3,7 +3,7 @@ const $ = (q) => document.querySelector(q);
 
 function closeModal(el){if(!el)return;if(el.id==='game')stopGame();el.classList.remove('show');el.setAttribute('aria-hidden','true');if(el.id==='game')document.body.classList.remove('game-open');}
 const modal=(id)=>{closeModal($('.modal.show'));const el=$('#'+id);el.classList.add('show');el.setAttribute('aria-hidden','false');if(id==='game')document.body.classList.add('game-open');};
-document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',()=>modal(b.dataset.modal)));document.querySelectorAll('.close').forEach(b=>b.addEventListener('click',()=>closeModal(b.closest('.modal'))));document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m)}));
+document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();modal(b.dataset.modal)}));document.querySelectorAll('.close').forEach(b=>b.addEventListener('click',()=>closeModal(b.closest('.modal'))));document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m)}));
 
 const soundSettings=(()=>{try{return {...{music:true,effects:true,musicVolume:35,effectsVolume:60},...JSON.parse(localStorage.getItem('pato-rescate-sound')||'{}')}}catch{return {music:true,effects:true,musicVolume:35,effectsVolume:60}}})();
 class RiverSounds{
