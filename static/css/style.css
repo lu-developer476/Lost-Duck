@@ -411,3 +411,39 @@ dialog .close{
   left:13%;
   top:72%;
 }
+
+
+/* Scenic replacement — pastoral riverbanks with distant riverside trees. */
+.scene-wrap .hills{
+  z-index:0;
+  border-radius:0;
+  background:
+    radial-gradient(ellipse 24px 28px at 17% 39%,#5eaa79 0 65%,transparent 68%),
+    radial-gradient(ellipse 31px 34px at 25% 35%,#6db987 0 65%,transparent 68%),
+    radial-gradient(ellipse 22px 25px at 34% 43%,#559e70 0 65%,transparent 68%),
+    radial-gradient(ellipse 29px 31px at 72% 39%,#5da879 0 65%,transparent 68%),
+    radial-gradient(ellipse 23px 27px at 81% 34%,#72bd89 0 65%,transparent 68%),
+    linear-gradient(180deg,#a8d9a9 0%,#86c995 72%,#6fba87 100%);
+}
+.scene-wrap .h1{
+  left:-7%;
+  top:178px;
+  width:76%;
+  height:190px;
+  clip-path:polygon(0 49%,9% 39%,19% 34%,29% 39%,39% 25%,49% 20%,59% 29%,69% 35%,80% 30%,91% 38%,100% 48%,100% 100%,0 100%);
+}
+.scene-wrap .h2{
+  right:-9%;
+  top:198px;
+  width:72%;
+  height:166px;
+  clip-path:polygon(0 48%,10% 37%,21% 34%,32% 40%,44% 26%,55% 23%,66% 35%,77% 31%,88% 39%,100% 48%,100% 100%,0 100%);
+  background:
+    radial-gradient(ellipse 24px 29px at 37% 37%,#4f9a6d 0 65%,transparent 68%),
+    radial-gradient(ellipse 31px 34px at 47% 33%,#65b17c 0 65%,transparent 68%),
+    radial-gradient(ellipse 22px 26px at 58% 41%,#4d9568 0 65%,transparent 68%),
+    linear-gradient(180deg,#91cd9b 0%,#70b986 75%,#5aa675 100%);
+}
+.scene-wrap .river{z-index:1}
+.scene-wrap .river .water-lily,
+.scene-wrap .river .water-fish{z-index:2}
