@@ -716,5 +716,3 @@ dialog .close{
   border-bottom:1px solid rgba(50,79,46,.72);border-radius:50%;
 }
 @keyframes turtle-drift{from{translate:0 0}to{translate:5px -2px}}
-  to{translate:5px -2px}
-}
