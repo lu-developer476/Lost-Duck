@@ -589,7 +589,7 @@ dialog .close{
   gap:5px;
   color:rgba(48,88,91,.82);
   pointer-events:none;
-  animation:sky-flock-drift 17s ease-in-out infinite alternate;
+  animation:water-fish-drift 6s ease-in-out infinite alternate;
 }
 .scene-wrap .sky-flock i{
   position:relative;
@@ -611,12 +611,8 @@ dialog .close{
 .scene-wrap .sky-flock i:after{right:0;transform:rotate(-22deg)}
 .scene-wrap .sky-flock i:nth-child(2){translate:0 4px;scale:.82}
 .scene-wrap .sky-flock i:nth-child(3){translate:0 -2px;scale:.72}
-.scene-wrap .sky-flock.flock-one{left:39%;top:91px}
-.scene-wrap .sky-flock.flock-two{left:68%;top:145px;scale:.78;animation-delay:-8s}
-@keyframes sky-flock-drift{
-  from{translate:0 0}
-  to{translate:15px -5px}
-}
+.scene-wrap .sky-flock.flock-one{left:19%;top:128px}
+.scene-wrap .sky-flock.flock-two{left:59%;top:112px;scale:.78;animation-delay:-2.7s}
 
 /* Small freshwater turtle sharing the river with the duck family. */
 .scene-wrap .water-turtle{
