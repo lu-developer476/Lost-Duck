@@ -605,8 +605,8 @@ dialog .close{
 @keyframes flock-cross-reverse{from{left:calc(100% + 165px);translate:0 0}to{left:-165px;translate:0 11px}}
 @keyframes bird-flight-flap{from{transform:rotate(-43deg) scaleY(.82)}to{transform:rotate(-13deg) scaleY(1.08)}}
 
-/* Side-view freshwater turtle: domed segmented carapace, plastron, neck, head and four webbed feet. */
-.scene-wrap .water-turtle{position:absolute;z-index:7;left:64%;top:369px;width:91px;height:54px;filter:drop-shadow(0 2px 2px rgba(15,70,77,.2));animation:turtle-drift 8s ease-in-out infinite alternate}
+/* Freshwater turtle swimming at the surface: shell partly exposed, lower body and paddling feet submerged. */
+.scene-wrap .water-turtle{position:absolute;z-index:5;left:64%;top:278px;width:91px;height:54px;filter:drop-shadow(0 2px 2px rgba(15,70,77,.2));animation:turtle-drift 8s ease-in-out infinite alternate}
 .scene-wrap .water-turtle .turtle-tail{position:absolute;z-index:1;left:4px;top:28px;width:17px;height:9px;background:linear-gradient(90deg,#547d50,#88a967);clip-path:polygon(100% 0,100% 100%,0 52%)}
 .scene-wrap .water-turtle .turtle-leg{position:absolute;z-index:1;width:20px;height:14px;border-radius:65% 42% 58% 48%;background:radial-gradient(ellipse at 12% 78%,#d8e5a1 0 1px,transparent 1.8px),radial-gradient(ellipse at 27% 91%,#d8e5a1 0 1px,transparent 1.8px),radial-gradient(ellipse at 43% 96%,#d8e5a1 0 1px,transparent 1.8px),linear-gradient(145deg,#b0cb7d 0%,#83a961 58%,#5c824e 100%);box-shadow:inset 1px 2px 0 rgba(239,250,193,.28)}
 .scene-wrap .water-turtle .leg-back-far{left:19px;top:2px;transform:rotate(-24deg) scale(.92);opacity:.92}
