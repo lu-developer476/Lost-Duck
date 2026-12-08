@@ -227,3 +227,71 @@ dialog .close{
   font:700 27px/1 Nunito,sans-serif;
   line-height:1;
 }
+
+
+/* River surface refinement — clear blue water, soft current and sunlight. */
+.scene-wrap .river{
+  height:238px;
+  background:
+    radial-gradient(ellipse 145px 28px at 48% 7%,rgba(255,255,255,.54) 0%,rgba(220,255,249,.22) 38%,transparent 76%),
+    radial-gradient(ellipse 190px 86px at 72% 74%,rgba(13,109,151,.22) 0%,transparent 72%),
+    radial-gradient(ellipse 170px 72px at 20% 70%,rgba(109,229,220,.2) 0%,transparent 75%),
+    linear-gradient(180deg,#8ce1dc 0%,#55c7d1 34%,#36afc8 70%,#248eaf 100%);
+  clip-path:polygon(14% 0,86% 0,93% 13%,100% 100%,0 100%,7% 13%);
+  isolation:isolate;
+  overflow:hidden;
+}
+.scene-wrap .river:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 58px 9px at 18% 30%,rgba(255,255,255,.45) 0 45%,transparent 78%),
+    radial-gradient(ellipse 72px 10px at 76% 47%,rgba(234,255,250,.32) 0 42%,transparent 78%),
+    radial-gradient(ellipse 48px 7px at 43% 78%,rgba(226,255,248,.24) 0 40%,transparent 78%),
+    repeating-linear-gradient(171deg,transparent 0 22px,rgba(242,255,252,.13) 23px 25px,transparent 26px 51px);
+  opacity:.92;
+}
+.scene-wrap .river:after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  pointer-events:none;
+  left:16%;
+  right:15%;
+  top:12%;
+  height:32px;
+  border-top:3px solid rgba(245,255,251,.38);
+  border-radius:50%;
+  filter:blur(.35px);
+}
+.scene-wrap .river .ripple{
+  z-index:2;
+  width:84px;
+  height:22px;
+  border:2px solid rgba(230,255,249,.62);
+  border-bottom-color:transparent;
+  border-left-color:rgba(230,255,249,.36);
+  border-radius:50%;
+  box-shadow:0 5px 0 -3px rgba(18,119,151,.18);
+}
+.scene-wrap .river .r1{left:21%;top:40%;transform:rotate(-5deg)}
+.scene-wrap .river .r2{right:12%;top:65%;transform:scale(.75) rotate(8deg)}
+.scene-wrap .river .r3{right:39%;top:18%;transform:scale(.58) rotate(-8deg)}
+.scene-wrap .river .lily{z-index:3;text-shadow:0 3px 0 rgba(20,105,88,.18)}
+.scene-wrap .river .log{z-index:3}
+.scene-wrap .duck:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:43px;
+  bottom:5px;
+  width:116px;
+  height:17px;
+  border-radius:50%;
+  background:rgba(15,105,139,.2);
+  filter:blur(5px);
+}
+.scene-wrap .duck.baby:before{left:49px;width:104px;bottom:12px}
