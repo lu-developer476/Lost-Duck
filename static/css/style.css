@@ -529,31 +529,14 @@ dialog .close{
 .scene-wrap .duck.baby.b3{top:49%}
 
 
-/* Character placement — position the duck family on the full scene, not inside the clipped river. */
-.scene-wrap > .duck{
-  z-index:4;
-}
+
+/* Swimming composition — the family sits inside the river, with a real foreground water layer. */
+.scene-wrap > .duck{z-index:4}
 .scene-wrap > .duck.mother{
   left:35%;
-  top:207px;
+  top:196px;
   transform:scale(1.02);
   transform-origin:center bottom;
-  z-index:5;
-}
-.scene-wrap > .duck.baby{
-  transform:scale(.67);
-  transform-origin:center bottom;
-  z-index:3;
-}
-.scene-wrap > .duck.baby.b1{left:8%;top:181px}
-.scene-wrap > .duck.baby.b2{left:50%;top:174px}
-.scene-wrap > .duck.baby.b3{left:73%;top:185px}
-.scene-wrap > .duck .duck-foot{display:none}
-
-
-/* Ducklings swimming — submerge their lower bodies at the river surface. */
-.scene-wrap > .duck.mother{
-  top:196px;
   z-index:5;
 }
 .scene-wrap > .duck.baby{
@@ -561,34 +544,135 @@ dialog .close{
   transform-origin:center bottom;
   z-index:4;
 }
-.scene-wrap > .duck.baby.b1{left:9%;top:211px}
-.scene-wrap > .duck.baby.b2{left:46%;top:201px}
-.scene-wrap > .duck.baby.b3{left:76%;top:215px}
-.scene-wrap > .duck.baby:after{
-  content:"";
-  position:absolute;
-  z-index:8;
-  left:18px;
-  top:128px;
-  width:166px;
-  height:19px;
-  border-top:3px solid rgba(210,255,249,.76);
-  border-radius:50%;
-  background:linear-gradient(180deg,rgba(35,155,184,.25),transparent 72%);
-  box-shadow:0 -3px 5px rgba(255,255,255,.18);
-  pointer-events:none;
-}
-.scene-wrap > .duck.mother:after{
-  content:"";
-  position:absolute;
-  z-index:8;
-  left:22px;
-  top:139px;
-  width:176px;
-  height:21px;
-  border-top:3px solid rgba(210,255,249,.7);
-  border-radius:50%;
-  background:linear-gradient(180deg,rgba(35,155,184,.22),transparent 72%);
-  pointer-events:none;
-}
+.scene-wrap > .duck.baby.b1{left:8%;top:190px}
+.scene-wrap > .duck.baby.b2{left:48%;top:184px}
+.scene-wrap > .duck.baby.b3{left:76%;top:194px}
 .scene-wrap > .duck .duck-foot{display:none}
+
+.scene-wrap .water-foreground{
+  position:absolute;
+  z-index:6;
+  left:0;
+  right:0;
+  bottom:0;
+  height:170px;
+  overflow:hidden;
+  clip-path:polygon(0 13%,9% 10%,19% 14%,29% 11%,40% 13%,50% 9%,61% 12%,72% 10%,83% 13%,93% 9%,100% 12%,100% 100%,0 100%);
+  background:linear-gradient(180deg,rgba(151,239,235,.34) 0%,rgba(53,177,202,.23) 42%,rgba(23,130,169,.18) 100%);
+  pointer-events:none;
+}
+.scene-wrap .water-foreground:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(171deg,transparent 0 21px,rgba(241,255,251,.17) 22px 24px,transparent 25px 48px),
+    radial-gradient(ellipse 90px 12px at 31% 12%,rgba(245,255,251,.34),transparent 75%),
+    radial-gradient(ellipse 105px 13px at 72% 29%,rgba(236,255,250,.25),transparent 75%);
+}
+.scene-wrap .water-foreground:after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:20px;
+  background:linear-gradient(180deg,rgba(247,255,250,.38),rgba(203,250,240,.08),transparent);
+}
+.scene-wrap .grass,.scene-wrap .reeds{z-index:8}
+
+.scene-wrap .sky-flock{
+  position:absolute;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  color:rgba(48,88,91,.82);
+  pointer-events:none;
+  animation:sky-flock-drift 17s ease-in-out infinite alternate;
+}
+.scene-wrap .sky-flock i{
+  position:relative;
+  display:block;
+  width:16px;
+  height:11px;
+}
+.scene-wrap .sky-flock i:before,
+.scene-wrap .sky-flock i:after{
+  content:"";
+  position:absolute;
+  top:4px;
+  width:10px;
+  height:6px;
+  border-top:2px solid currentColor;
+  border-radius:100% 100% 0 0;
+}
+.scene-wrap .sky-flock i:before{left:0;transform:rotate(22deg)}
+.scene-wrap .sky-flock i:after{right:0;transform:rotate(-22deg)}
+.scene-wrap .sky-flock i:nth-child(2){translate:0 4px;scale:.82}
+.scene-wrap .sky-flock i:nth-child(3){translate:0 -2px;scale:.72}
+.scene-wrap .sky-flock.flock-one{left:39%;top:91px}
+.scene-wrap .sky-flock.flock-two{left:68%;top:145px;scale:.78;animation-delay:-8s}
+@keyframes sky-flock-drift{
+  from{translate:0 0}
+  to{translate:15px -5px}
+}
+
+/* Small freshwater turtle sharing the river with the duck family. */
+.scene-wrap .water-turtle{
+  position:absolute;
+  z-index:7;
+  left:64%;
+  top:382px;
+  width:55px;
+  height:27px;
+  filter:drop-shadow(0 2px 2px rgba(15,70,77,.2));
+  animation:turtle-drift 8s ease-in-out infinite alternate;
+}
+.scene-wrap .water-turtle .turtle-shell{
+  position:absolute;
+  left:8px;
+  top:2px;
+  width:34px;
+  height:22px;
+  border:2px solid #386d59;
+  border-radius:52% 52% 45% 45%;
+  background:
+    linear-gradient(135deg,transparent 46%,rgba(228,238,166,.45) 48% 52%,transparent 54%),
+    radial-gradient(ellipse at 50% 30%,#91ae69 0%,#648f5b 68%,#466e50 100%);
+  box-shadow:inset 0 2px 0 rgba(240,248,194,.35);
+}
+.scene-wrap .water-turtle .turtle-head{
+  position:absolute;
+  left:39px;
+  top:9px;
+  width:13px;
+  height:12px;
+  border-radius:55%;
+  background:#7ba66b;
+}
+.scene-wrap .water-turtle .turtle-head:after{
+  content:"";
+  position:absolute;
+  right:3px;
+  top:3px;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:#263d34;
+}
+.scene-wrap .water-turtle .turtle-leg{
+  position:absolute;
+  width:10px;
+  height:7px;
+  border-radius:50%;
+  background:#719b61;
+}
+.scene-wrap .water-turtle .leg-one{left:11px;top:0}
+.scene-wrap .water-turtle .leg-two{left:30px;top:0}
+.scene-wrap .water-turtle .leg-three{left:10px;top:19px}
+.scene-wrap .water-turtle .leg-four{left:30px;top:19px}
+@keyframes turtle-drift{
+  from{translate:0 0}
+  to{translate:5px -2px}
+}
