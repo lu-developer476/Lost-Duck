@@ -611,8 +611,8 @@ dialog .close{
 .scene-wrap .sky-flock i:after{right:0;transform:rotate(-22deg)}
 .scene-wrap .sky-flock i:nth-child(2){translate:0 4px;scale:.82}
 .scene-wrap .sky-flock i:nth-child(3){translate:0 -2px;scale:.72}
-.scene-wrap .sky-flock.flock-one{left:19%;top:128px}
-.scene-wrap .sky-flock.flock-two{left:59%;top:112px;scale:.78;animation-delay:-2.7s}
+.scene-wrap .sky-flock.flock-one{left:16%;top:112px;animation:water-fish-drift 6s ease-in-out infinite alternate}
+.scene-wrap .sky-flock.flock-two{left:57%;top:96px;scale:.78;animation:water-fish-drift 6s ease-in-out -2.7s alternate}
 
 /* Small freshwater turtle sharing the river with the duck family. */
 .scene-wrap .water-turtle{
