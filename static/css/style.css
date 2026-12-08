@@ -233,11 +233,11 @@ dialog .close{
 .scene-wrap .river{
   height:238px;
   background:
-    radial-gradient(ellipse 145px 28px at 48% 7%,rgba(255,255,255,.54) 0%,rgba(220,255,249,.22) 38%,transparent 76%),
+    radial-gradient(ellipse 145px 28px at 49% 27%,rgba(255,255,255,.54) 0%,rgba(220,255,249,.22) 38%,transparent 76%),
     radial-gradient(ellipse 190px 86px at 72% 74%,rgba(13,109,151,.22) 0%,transparent 72%),
     radial-gradient(ellipse 170px 72px at 20% 70%,rgba(109,229,220,.2) 0%,transparent 75%),
     linear-gradient(180deg,#8ce1dc 0%,#55c7d1 34%,#36afc8 70%,#248eaf 100%);
-  clip-path:polygon(14% 0,86% 0,93% 13%,100% 100%,0 100%,7% 13%);
+  clip-path:polygon(0 15%,12% 11%,24% 14%,36% 10%,48% 13%,60% 9%,72% 13%,84% 10%,94% 14%,100% 11%,100% 100%,0 100%);
   isolation:isolate;
   overflow:hidden;
 }
@@ -259,9 +259,9 @@ dialog .close{
   position:absolute;
   z-index:1;
   pointer-events:none;
-  left:16%;
-  right:15%;
-  top:12%;
+  left:12%;
+  right:12%;
+  top:26%;
   height:32px;
   border-top:3px solid rgba(245,255,251,.38);
   border-radius:50%;
