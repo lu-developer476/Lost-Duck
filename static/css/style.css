@@ -549,3 +549,46 @@ dialog .close{
 .scene-wrap > .duck.baby.b2{left:50%;top:174px}
 .scene-wrap > .duck.baby.b3{left:73%;top:185px}
 .scene-wrap > .duck .duck-foot{display:none}
+
+
+/* Ducklings swimming — submerge their lower bodies at the river surface. */
+.scene-wrap > .duck.mother{
+  top:196px;
+  z-index:5;
+}
+.scene-wrap > .duck.baby{
+  transform:scale(.62);
+  transform-origin:center bottom;
+  z-index:4;
+}
+.scene-wrap > .duck.baby.b1{left:9%;top:211px}
+.scene-wrap > .duck.baby.b2{left:46%;top:201px}
+.scene-wrap > .duck.baby.b3{left:76%;top:215px}
+.scene-wrap > .duck.baby:after{
+  content:"";
+  position:absolute;
+  z-index:8;
+  left:18px;
+  top:128px;
+  width:166px;
+  height:19px;
+  border-top:3px solid rgba(210,255,249,.76);
+  border-radius:50%;
+  background:linear-gradient(180deg,rgba(35,155,184,.25),transparent 72%);
+  box-shadow:0 -3px 5px rgba(255,255,255,.18);
+  pointer-events:none;
+}
+.scene-wrap > .duck.mother:after{
+  content:"";
+  position:absolute;
+  z-index:8;
+  left:22px;
+  top:139px;
+  width:176px;
+  height:21px;
+  border-top:3px solid rgba(210,255,249,.7);
+  border-radius:50%;
+  background:linear-gradient(180deg,rgba(35,155,184,.22),transparent 72%);
+  pointer-events:none;
+}
+.scene-wrap > .duck .duck-foot{display:none}
