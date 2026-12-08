@@ -527,3 +527,25 @@ dialog .close{
 .scene-wrap .duck.baby.b1{top:52%}
 .scene-wrap .duck.baby.b2{top:56%}
 .scene-wrap .duck.baby.b3{top:49%}
+
+
+/* Character placement — position the duck family on the full scene, not inside the clipped river. */
+.scene-wrap > .duck{
+  z-index:4;
+}
+.scene-wrap > .duck.mother{
+  left:35%;
+  top:207px;
+  transform:scale(1.02);
+  transform-origin:center bottom;
+  z-index:5;
+}
+.scene-wrap > .duck.baby{
+  transform:scale(.67);
+  transform-origin:center bottom;
+  z-index:3;
+}
+.scene-wrap > .duck.baby.b1{left:8%;top:181px}
+.scene-wrap > .duck.baby.b2{left:50%;top:174px}
+.scene-wrap > .duck.baby.b3{left:73%;top:185px}
+.scene-wrap > .duck .duck-foot{display:none}
