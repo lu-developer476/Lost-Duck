@@ -798,7 +798,7 @@ dialog .close{
 
 
 /* Turtle swimming low in the river: only half the shell and the complete head stay above water. */
-.scene-wrap .water-turtle{top:314px!important;z-index:5!important}
+.scene-wrap .water-turtle{top:322px!important;z-index:5!important}
 .scene-wrap .water-turtle .turtle-tail,
 .scene-wrap .water-turtle .turtle-leg,
 .scene-wrap .water-turtle .turtle-plastron{display:none!important}
