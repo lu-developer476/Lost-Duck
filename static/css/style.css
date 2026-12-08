@@ -633,14 +633,14 @@ dialog .close{
 /* Independent wildlife cycles: enter from the left, pause, cross, leave, then repeat. */
 .scene-wrap{overflow:hidden}
 .scene-wrap .river .water-fish{
-  left:-48px!important;right:auto!important;
+  left:-48px;right:auto;
   animation:scene-creature-cycle 24s linear infinite!important;
   will-change:left;
 }
 .scene-wrap .river .fish-left{animation-delay:-2s!important}
 .scene-wrap .river .fish-right{animation-delay:-13s!important}
 .scene-wrap .sky-flock{
-  left:-175px!important;right:auto!important;
+  left:-175px;right:auto;
   animation:scene-flock-cycle 25s linear infinite!important;
   will-change:left;
 }
@@ -664,7 +664,7 @@ dialog .close{
 /* Each duck has its own arrival, five-second pause and departure cycle. */
 .scene-wrap > .duck.mother,
 .scene-wrap > .duck.baby{
-  left:-145px!important;
+  left:-145px;
   animation:duck-scene-cycle 25s linear infinite!important;
   will-change:left;
 }
