@@ -643,8 +643,9 @@ dialog .close{
 }
 .scene-wrap .sky-flock .flock-bird:nth-child(2){translate:0 7px;scale:.88}
 .scene-wrap .sky-flock .flock-bird:nth-child(3){translate:0 -3px;scale:.76}
-.scene-wrap .sky-flock.flock-one{left:14%;top:88px;animation:water-fish-drift 6s ease-in-out infinite alternate}
-.scene-wrap .sky-flock.flock-two{left:58%;top:68px;scale:.8;animation:water-fish-drift 6s ease-in-out -2.7s alternate}
+.scene-wrap .sky-flock.flock-one{left:14%;top:88px;animation:flock-glide 9s ease-in-out infinite alternate}
+.scene-wrap .sky-flock.flock-two{left:58%;top:68px;scale:.8;animation:flock-glide 11s ease-in-out -4s infinite alternate}
+@keyframes flock-glide{from{translate:-14px 0}to{translate:26px -7px}}
 @keyframes bird-flight-flap{
   from{transform:rotate(-43deg) scaleY(.82)}
   to{transform:rotate(-13deg) scaleY(1.08)}
