@@ -679,3 +679,17 @@ dialog .close{
   80%{left:calc(100% + 145px)}
   100%{left:calc(100% + 145px)}
 }
+
+/* Submerged turtle: hide the underwater anatomy instead of drawing it through the water. */
+.scene-wrap .water-turtle{top:300px!important;overflow:visible}
+.scene-wrap .water-turtle .turtle-tail,
+.scene-wrap .water-turtle .turtle-leg,
+.scene-wrap .water-turtle .turtle-plastron,
+.scene-wrap .water-turtle .turtle-neck{display:none!important}
+.scene-wrap .water-turtle .turtle-shell{
+  clip-path:inset(0 0 38% 0 round 62% 62% 39% 39%)!important;
+}
+.scene-wrap .water-turtle .turtle-head{
+  top:8px!important;
+  clip-path:inset(0 0 48% 0 round 56% 48% 52% 47%)!important;
+}
