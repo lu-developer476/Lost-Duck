@@ -37,3 +37,193 @@ form.setup-form{display:flex;flex-direction:column;gap:16px;width:100%;margin:0}
 
 /* Close control parity with Baby Otter setup dialog. */
 .setup-dialog .close{right:18px;top:12px;border:0;border-radius:0;background:none;color:var(--ink);font-size:31px;width:auto;height:auto;padding:0;line-height:1}
+
+
+/* Character redesign — Lost Duck family, preserving the original river landscape. */
+.scene-wrap .duck{
+  position:absolute;
+  z-index:4;
+  width:200px;
+  height:160px;
+  filter:drop-shadow(0 10px 5px rgba(23,58,94,.17));
+}
+.scene-wrap .duck .body{
+  position:absolute;
+  left:35px;
+  top:63px;
+  width:132px;
+  height:78px;
+  border-radius:54% 47% 44% 49%;
+  background:linear-gradient(155deg,var(--duck-body-light,#fffdf4) 0%,var(--duck-body,#fff3d8) 68%,var(--duck-body-shadow,#e7d6b6) 100%);
+  box-shadow:inset -6px -7px 0 rgba(104,83,48,.07), inset 5px 5px 0 rgba(255,255,255,.56);
+  z-index:2;
+}
+.scene-wrap .duck .belly{
+  position:absolute;
+  left:65px;
+  top:91px;
+  width:82px;
+  height:48px;
+  border-radius:50% 47% 48% 52%;
+  background:linear-gradient(145deg,#fffef5,#f8edcf);
+  z-index:3;
+}
+.scene-wrap .duck .head{
+  position:absolute;
+  left:88px;
+  top:12px;
+  width:76px;
+  height:78px;
+  border-radius:52% 49% 48% 48%;
+  background:linear-gradient(145deg,var(--duck-head-light,#fffdf6) 0%,var(--duck-head,#fff4d9) 78%);
+  box-shadow:inset -5px -5px 0 rgba(95,72,42,.06),inset 4px 4px 0 rgba(255,255,255,.62);
+  z-index:5;
+}
+.scene-wrap .duck .head:before{
+  content:"";
+  position:absolute;
+  left:37px;
+  top:-5px;
+  width:22px;
+  height:17px;
+  border-radius:100% 0 100% 10%;
+  background:var(--duck-crest,#f2dfb8);
+  transform:rotate(23deg);
+}
+.scene-wrap .duck .duck-eye{
+  position:absolute;
+  left:48px;
+  top:30px;
+  width:8px;
+  height:11px;
+  border-radius:50%;
+  background:#253342;
+  box-shadow:1px 1px 0 rgba(255,255,255,.82);
+}
+.scene-wrap .duck .duck-eye:after{
+  content:"";
+  position:absolute;
+  left:1px;
+  top:1px;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#fff;
+}
+.scene-wrap .duck .duck-cheek{
+  position:absolute;
+  left:39px;
+  top:49px;
+  width:16px;
+  height:10px;
+  border-radius:50%;
+  background:rgba(246,157,128,.48);
+}
+.scene-wrap .duck .duck-beak{
+  position:absolute;
+  z-index:6;
+  left:151px;
+  top:49px;
+  width:37px;
+  height:19px;
+  border-radius:3px 85% 85% 3px;
+  background:linear-gradient(180deg,#ffbd62 0%,#f28b35 100%);
+  clip-path:polygon(0 8%,100% 27%,80% 80%,0 100%);
+  filter:drop-shadow(0 2px 0 rgba(133,72,32,.14));
+}
+.scene-wrap .duck .wing{
+  position:absolute;
+  left:61px;
+  top:82px;
+  width:70px;
+  height:43px;
+  border-radius:57% 40% 58% 46%;
+  background:linear-gradient(150deg,var(--duck-wing-light,#fff0cb),var(--duck-wing,#e9d4a8));
+  transform:rotate(-13deg);
+  box-shadow:inset -4px -4px 0 rgba(99,76,39,.08),inset 4px 4px 0 rgba(255,255,255,.42);
+  z-index:4;
+}
+.scene-wrap .duck .duck-tail{
+  position:absolute;
+  left:17px;
+  top:83px;
+  width:38px;
+  height:27px;
+  background:var(--duck-body,#fff3d8);
+  border-radius:10% 85% 12% 80%;
+  clip-path:polygon(0 45%,78% 0,100% 55%,75% 100%);
+  z-index:1;
+}
+.scene-wrap .duck .duck-foot{
+  position:absolute;
+  top:137px;
+  width:29px;
+  height:13px;
+  border-radius:50% 50% 65% 65%;
+  background:linear-gradient(#ffb65c,#ef8530);
+  z-index:1;
+}
+.scene-wrap .duck .duck-foot:after{
+  content:"";
+  position:absolute;
+  right:-7px;
+  top:5px;
+  width:17px;
+  height:7px;
+  border-radius:50%;
+  background:#ef8938;
+  transform:rotate(-18deg);
+}
+.scene-wrap .duck .foot-left{left:82px}
+.scene-wrap .duck .foot-right{left:119px;top:140px;transform:scale(.9)}
+.scene-wrap .duck.mother{
+  --duck-body-light:#fffdf5;
+  --duck-body:#f8efd9;
+  --duck-body-shadow:#e6d5b3;
+  --duck-head-light:#fffefa;
+  --duck-head:#fff6e4;
+  --duck-wing-light:#fff4dc;
+  --duck-wing:#e9d8b5;
+  --duck-crest:#f0dfbd;
+  left:35%;
+  top:18%;
+  transform:scale(1.02);
+  transform-origin:center bottom;
+}
+.scene-wrap .duck.baby{
+  --duck-body-light:#ffe99a;
+  --duck-body:#ffd65e;
+  --duck-body-shadow:#e8ad3c;
+  --duck-head-light:#fff0ad;
+  --duck-head:#ffdf75;
+  --duck-wing-light:#ffe58a;
+  --duck-wing:#f8c84f;
+  --duck-crest:#ffd45a;
+  transform:scale(.67);
+  transform-origin:center bottom;
+}
+.scene-wrap .duck.baby .belly{background:linear-gradient(145deg,#fff7d9,#f8e6ac)}
+.scene-wrap .duck.baby .duck-tail{background:#ffd65e}
+.scene-wrap .duck.baby.b1{left:8%;top:43%}
+.scene-wrap .duck.baby.b2{left:48%;top:49%;transform:scale(.64)}
+.scene-wrap .duck.baby.b3{left:73%;top:40%;transform:scale(.62)}
+
+
+/* Shared close-button dimensions across every open modal in both games. */
+.dialog .close,
+dialog .close{
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  min-width:36px;
+  min-height:36px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#e6f3f0;
+  color:var(--ink);
+  font:700 27px/1 Nunito,sans-serif;
+  line-height:1;
+}
