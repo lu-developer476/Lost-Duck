@@ -585,35 +585,101 @@ dialog .close{
   position:absolute;
   z-index:1;
   display:flex;
-  align-items:center;
-  gap:5px;
-  color:rgba(48,88,91,.82);
+  align-items:flex-start;
+  gap:1px;
   pointer-events:none;
+  filter:drop-shadow(0 2px 2px rgba(45,72,54,.12));
   animation:water-fish-drift 6s ease-in-out infinite alternate;
 }
-.scene-wrap .sky-flock i{
+.scene-wrap .sky-flock .flock-bird{
   position:relative;
   display:block;
-  width:16px;
-  height:11px;
-  transform:rotate(90deg);
+  flex:0 0 29px;
+  width:29px;
+  height:36px;
 }
-.scene-wrap .sky-flock i:before,
-.scene-wrap .sky-flock i:after{
-  content:"";
+.scene-wrap .sky-flock .flock-body{
   position:absolute;
-  top:4px;
-  width:10px;
-  height:6px;
-  border-top:2px solid currentColor;
-  border-radius:100% 100% 0 0;
+  z-index:2;
+  left:7px;
+  top:13px;
+  width:16px;
+  height:20px;
+  border-radius:54% 46% 48% 49%;
+  background:linear-gradient(145deg,#fffdf4 0%,#f7edda 72%,#dfcda9 100%);
+  box-shadow:inset -2px -2px 0 rgba(95,72,42,.08),inset 2px 2px 0 rgba(255,255,255,.65);
 }
-.scene-wrap .sky-flock i:before{left:0;transform:rotate(22deg)}
-.scene-wrap .sky-flock i:after{right:0;transform:rotate(-22deg)}
-.scene-wrap .sky-flock i:nth-child(2){translate:0 4px;scale:.82}
-.scene-wrap .sky-flock i:nth-child(3){translate:0 -2px;scale:.72}
-.scene-wrap .sky-flock.flock-one{left:16%;top:112px;animation:water-fish-drift 6s ease-in-out infinite alternate}
-.scene-wrap .sky-flock.flock-two{left:57%;top:96px;scale:.78;animation:water-fish-drift 6s ease-in-out -2.7s alternate}
+.scene-wrap .sky-flock .flock-head{
+  position:absolute;
+  z-index:4;
+  left:10px;
+  top:2px;
+  width:14px;
+  height:14px;
+  border-radius:52% 49% 48% 48%;
+  background:linear-gradient(145deg,#fffef8 0%,#f5e8cf 100%);
+  box-shadow:inset -1px -1px 0 rgba(95,72,42,.08),inset 2px 2px 0 rgba(255,255,255,.7);
+}
+.scene-wrap .sky-flock .flock-eye{
+  position:absolute;
+  z-index:5;
+  left:20px;
+  top:7px;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:#253342;
+}
+.scene-wrap .sky-flock .flock-beak{
+  position:absolute;
+  z-index:6;
+  left:22px;
+  top:8px;
+  width:8px;
+  height:5px;
+  background:linear-gradient(180deg,#ffc06b,#ed8737);
+  clip-path:polygon(0 8%,100% 34%,78% 86%,0 100%);
+}
+.scene-wrap .sky-flock .flock-tail{
+  position:absolute;
+  z-index:1;
+  left:1px;
+  top:25px;
+  width:10px;
+  height:9px;
+  background:#ead9b7;
+  clip-path:polygon(0 30%,100% 0,82% 100%);
+}
+.scene-wrap .sky-flock .flock-wing{
+  position:absolute;
+  width:17px;
+  height:13px;
+  background:linear-gradient(145deg,#f2dfbd,#cfb990);
+  border-radius:85% 12% 82% 18%;
+  transform-origin:88% 88%;
+  animation:flock-wing-flap .72s ease-in-out infinite alternate;
+}
+.scene-wrap .sky-flock .wing-back{
+  z-index:1;
+  left:0;
+  top:13px;
+  transform:rotate(24deg) scaleY(.88);
+  animation-delay:-.18s;
+}
+.scene-wrap .sky-flock .wing-front{
+  z-index:3;
+  right:0;
+  top:14px;
+  transform:rotate(-24deg) scaleY(.9);
+}
+.scene-wrap .sky-flock .flock-bird:nth-child(2){translate:0 7px;scale:.86}
+.scene-wrap .sky-flock .flock-bird:nth-child(3){translate:0 -3px;scale:.74}
+.scene-wrap .sky-flock.flock-one{left:16%;top:86px;animation:water-fish-drift 6s ease-in-out infinite alternate}
+.scene-wrap .sky-flock.flock-two{left:57%;top:68px;scale:.78;animation:water-fish-drift 6s ease-in-out -2.7s alternate}
+@keyframes flock-wing-flap{
+  from{rotate:-17deg;scale:1 .72}
+  to{rotate:17deg;scale:1 1.12}
+}
 
 /* Small freshwater turtle sharing the river with the duck family. */
 .scene-wrap .water-turtle{
