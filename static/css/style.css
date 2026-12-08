@@ -447,3 +447,83 @@ dialog .close{
 .scene-wrap .river{z-index:1}
 .scene-wrap .river .water-lily,
 .scene-wrap .river .water-fish{z-index:2}
+
+
+/* Landscape balance — a narrower country river framed by natural banks. */
+.scene-wrap{
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse 70% 25% at 50% 55%,rgba(255,255,255,.22),transparent 78%),
+    linear-gradient(180deg,#bdebed 0%,#d4efdf 42%,#a9d59b 72%,#83bd88 100%);
+}
+.scene-wrap .hills{z-index:0;border-radius:0}
+.scene-wrap .h1{
+  left:-8%;top:164px;width:83%;height:184px;
+  clip-path:polygon(0 51%,8% 43%,17% 37%,27% 41%,36% 29%,47% 24%,57% 31%,68% 38%,78% 31%,89% 39%,100% 49%,100% 100%,0 100%);
+  background:
+    radial-gradient(ellipse 25px 31px at 14% 35%,#4c9568 0 65%,transparent 69%),
+    radial-gradient(ellipse 33px 38px at 22% 30%,#70b47d 0 65%,transparent 69%),
+    radial-gradient(ellipse 24px 30px at 32% 40%,#4b9167 0 65%,transparent 69%),
+    radial-gradient(ellipse 29px 35px at 62% 35%,#579f6d 0 65%,transparent 69%),
+    radial-gradient(ellipse 35px 39px at 72% 31%,#75bb82 0 65%,transparent 69%),
+    radial-gradient(ellipse 26px 30px at 83% 39%,#4b9167 0 65%,transparent 69%),
+    linear-gradient(180deg,#78b987 0%,#a5d18f 53%,#71b47d 100%);
+}
+.scene-wrap .h2{
+  right:-8%;top:184px;width:77%;height:163px;
+  clip-path:polygon(0 49%,10% 40%,20% 34%,31% 39%,42% 26%,53% 24%,64% 34%,75% 29%,87% 40%,100% 48%,100% 100%,0 100%);
+  background:
+    radial-gradient(ellipse 22px 28px at 27% 37%,#448b61 0 65%,transparent 69%),
+    radial-gradient(ellipse 30px 36px at 38% 30%,#65ad78 0 65%,transparent 69%),
+    radial-gradient(ellipse 23px 28px at 49% 39%,#4b9167 0 65%,transparent 69%),
+    radial-gradient(ellipse 28px 33px at 76% 35%,#5aa271 0 65%,transparent 69%),
+    linear-gradient(180deg,#8bc592 0%,#9bcf8c 60%,#67ad78 100%);
+}
+.scene-wrap .river{
+  z-index:2;height:170px;
+  background:
+    radial-gradient(ellipse 145px 23px at 48% 24%,rgba(255,255,255,.52) 0%,rgba(220,255,249,.2) 42%,transparent 78%),
+    radial-gradient(ellipse 190px 78px at 72% 73%,rgba(13,109,151,.22) 0%,transparent 72%),
+    radial-gradient(ellipse 170px 66px at 20% 70%,rgba(109,229,220,.18) 0%,transparent 75%),
+    linear-gradient(180deg,#83dce0 0%,#55c5d1 38%,#36abc4 72%,#238eae 100%);
+  clip-path:polygon(0 13%,9% 10%,19% 14%,29% 11%,40% 13%,50% 9%,61% 12%,72% 10%,83% 13%,93% 9%,100% 12%,100% 100%,0 100%);
+  filter:drop-shadow(0 -5px 0 rgba(127,105,69,.42));
+  isolation:isolate;overflow:hidden;
+}
+.scene-wrap .river:before{
+  content:"";position:absolute;z-index:0;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 58px 9px at 18% 27%,rgba(255,255,255,.46) 0 45%,transparent 78%),
+    radial-gradient(ellipse 72px 10px at 76% 45%,rgba(234,255,250,.31) 0 42%,transparent 78%),
+    radial-gradient(ellipse 48px 8px at 44% 77%,rgba(244,255,249,.24) 0 40%,transparent 78%),
+    repeating-linear-gradient(169deg,transparent 0 22px,rgba(240,255,249,.1) 23px 25px,transparent 26px 49px);
+}
+.scene-wrap .river:after{
+  content:"";position:absolute;z-index:1;top:0;left:0;right:0;height:17px;
+  border:0;border-radius:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(98,86,59,.42) 0%,rgba(183,157,103,.38) 34%,rgba(231,211,159,.18) 58%,transparent 100%);
+}
+.scene-wrap .river .water-lily,.scene-wrap .river .water-fish{z-index:2}
+.scene-wrap .reeds{z-index:3;bottom:2px;height:116px}
+.scene-wrap .grass{
+  z-index:3;left:0;right:auto;bottom:0;width:40%;height:112px;
+  background:
+    radial-gradient(ellipse 40px 18px at 20% 72%,#4d9d65 0 65%,transparent 69%),
+    radial-gradient(ellipse 52px 22px at 64% 85%,#6bb36f 0 65%,transparent 69%),
+    repeating-linear-gradient(108deg,transparent 0 13px,rgba(48,125,71,.52) 14px 15px,transparent 16px 23px),
+    linear-gradient(180deg,#9bc77f 0%,#5ea66b 100%);
+  clip-path:polygon(0 0,16% 8%,33% 25%,53% 50%,77% 79%,100% 100%,0 100%);
+}
+.scene-wrap .grass:after{
+  content:"";position:absolute;left:150%;bottom:0;width:100%;height:100%;
+  background:
+    radial-gradient(ellipse 42px 18px at 80% 75%,#4c9862 0 65%,transparent 69%),
+    radial-gradient(ellipse 54px 22px at 37% 87%,#6ab171 0 65%,transparent 69%),
+    repeating-linear-gradient(72deg,transparent 0 13px,rgba(48,125,71,.5) 14px 15px,transparent 16px 23px),
+    linear-gradient(180deg,#9bc77d 0%,#579d68 100%);
+  clip-path:polygon(0 100%,23% 78%,47% 49%,67% 24%,84% 7%,100% 0,100% 100%);
+}
+.scene-wrap .duck.mother{top:37%}
+.scene-wrap .duck.baby.b1{top:52%}
+.scene-wrap .duck.baby.b2{top:56%}
+.scene-wrap .duck.baby.b3{top:49%}
