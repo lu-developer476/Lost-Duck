@@ -581,139 +581,50 @@ dialog .close{
 }
 .scene-wrap .grass,.scene-wrap .reeds{z-index:8}
 
-/* Flying waterfowl — side profile, stretched body, forward head, spread wings and trailing legs. */
-.scene-wrap .sky-flock{
-  position:absolute;z-index:1;display:flex;align-items:flex-start;gap:2px;
-  pointer-events:none;filter:drop-shadow(0 2px 2px rgba(45,72,54,.13));
-  animation:water-fish-drift 6s ease-in-out infinite alternate;
-}
-.scene-wrap .sky-flock .flock-bird{
-  position:relative;display:block;flex:0 0 51px;width:51px;height:35px;
-}
-.scene-wrap .sky-flock .flock-body{
-  position:absolute;z-index:2;left:10px;top:13px;width:27px;height:12px;
-  border-radius:60% 48% 48% 55%;
-  background:linear-gradient(145deg,#fffef7 0%,#f7eedc 70%,#dfcfb4 100%);
-  box-shadow:inset -2px -2px 0 rgba(95,72,42,.08),inset 2px 2px 0 rgba(255,255,255,.7);
-}
-.scene-wrap .sky-flock .flock-neck{
-  position:absolute;z-index:3;left:31px;top:9px;width:11px;height:11px;
-  border-radius:45% 55% 40% 50%;background:linear-gradient(145deg,#fffef7,#f1e5cc);
-}
-.scene-wrap .sky-flock .flock-head{
-  position:absolute;z-index:5;left:34px;top:4px;width:14px;height:13px;
-  border-radius:54% 48% 48% 52%;background:linear-gradient(145deg,#fffef8 0%,#f1e4c9 100%);
-  box-shadow:inset -1px -1px 0 rgba(95,72,42,.08),inset 2px 2px 0 rgba(255,255,255,.7);
-}
-.scene-wrap .sky-flock .flock-eye{
-  position:absolute;z-index:6;left:44px;top:8px;width:2.5px;height:2.5px;
-  border-radius:50%;background:#253342;
-}
-.scene-wrap .sky-flock .flock-beak{
-  position:absolute;z-index:7;left:46px;top:9px;width:9px;height:5px;
-  background:linear-gradient(180deg,#ffc06b,#ed8737);clip-path:polygon(0 0,100% 42%,10% 100%);
-}
-.scene-wrap .sky-flock .flock-tail{
-  position:absolute;z-index:1;left:1px;top:14px;width:13px;height:10px;
-  background:#e8d7b5;clip-path:polygon(100% 50%,0 0,28% 52%,0 100%);
-}
-.scene-wrap .sky-flock .flock-wing{
-  position:absolute;width:25px;height:17px;border-radius:82% 12% 78% 18%;
-  clip-path:polygon(0 8%,45% 0,100% 28%,83% 62%,100% 100%,48% 82%,13% 100%);
-  transform-origin:82% 88%;
-}
-.scene-wrap .sky-flock .wing-far{
-  z-index:1;left:14px;top:2px;background:linear-gradient(145deg,#d9c7a5,#bfa981);
-  animation:bird-flight-flap .58s ease-in-out -0.2s infinite alternate;
-}
-.scene-wrap .sky-flock .wing-near{
-  z-index:4;left:17px;top:0;width:27px;height:19px;
-  background:linear-gradient(145deg,#f7e7c9 0%,#d9c49d 100%);
-  animation:bird-flight-flap .58s ease-in-out infinite alternate;
-}
-.scene-wrap .sky-flock .flock-leg{
-  position:absolute;z-index:1;width:14px;height:1.6px;border-radius:2px;
-  background:#b77b46;transform-origin:right center;
-}
+/* Side-profile flying ducks cross the full scene and disappear beyond its edges. */
+.scene-wrap .sky-flock{position:absolute;z-index:1;display:flex;align-items:flex-start;gap:2px;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(45,72,54,.13));will-change:left,translate}
+.scene-wrap .sky-flock .flock-bird{position:relative;display:block;flex:0 0 51px;width:51px;height:35px}
+.scene-wrap .sky-flock .flock-body{position:absolute;z-index:2;left:10px;top:13px;width:27px;height:12px;border-radius:60% 48% 48% 55%;background:linear-gradient(145deg,#fffef7 0%,#f7eedc 70%,#dfcfb4 100%);box-shadow:inset -2px -2px 0 rgba(95,72,42,.08),inset 2px 2px 0 rgba(255,255,255,.7)}
+.scene-wrap .sky-flock .flock-neck{position:absolute;z-index:3;left:31px;top:9px;width:11px;height:11px;border-radius:45% 55% 40% 50%;background:linear-gradient(145deg,#fffef7,#f1e5cc)}
+.scene-wrap .sky-flock .flock-head{position:absolute;z-index:5;left:34px;top:4px;width:14px;height:13px;border-radius:54% 48% 48% 52%;background:linear-gradient(145deg,#fffef8 0%,#f1e4c9 100%);box-shadow:inset -1px -1px 0 rgba(95,72,42,.08),inset 2px 2px 0 rgba(255,255,255,.7)}
+.scene-wrap .sky-flock .flock-eye{position:absolute;z-index:6;left:44px;top:8px;width:2.5px;height:2.5px;border-radius:50%;background:#253342}
+.scene-wrap .sky-flock .flock-beak{position:absolute;z-index:7;left:46px;top:9px;width:9px;height:5px;background:linear-gradient(180deg,#ffc06b,#ed8737);clip-path:polygon(0 0,100% 42%,10% 100%)}
+.scene-wrap .sky-flock .flock-tail{position:absolute;z-index:1;left:1px;top:14px;width:13px;height:10px;background:#e8d7b5;clip-path:polygon(100% 50%,0 0,28% 52%,0 100%)}
+.scene-wrap .sky-flock .flock-wing{position:absolute;width:25px;height:17px;border-radius:82% 12% 78% 18%;clip-path:polygon(0 8%,45% 0,100% 28%,83% 62%,100% 100%,48% 82%,13% 100%);transform-origin:82% 88%}
+.scene-wrap .sky-flock .wing-far{z-index:1;left:14px;top:2px;background:linear-gradient(145deg,#d9c7a5,#bfa981);animation:bird-flight-flap .58s ease-in-out -0.2s infinite alternate}
+.scene-wrap .sky-flock .wing-near{z-index:4;left:17px;top:0;width:27px;height:19px;background:linear-gradient(145deg,#f7e7c9 0%,#d9c49d 100%);animation:bird-flight-flap .58s ease-in-out infinite alternate}
+.scene-wrap .sky-flock .flock-leg{position:absolute;z-index:1;width:14px;height:1.6px;border-radius:2px;background:#b77b46;transform-origin:right center}
 .scene-wrap .sky-flock .leg-far{left:10px;top:25px;transform:rotate(11deg)}
 .scene-wrap .sky-flock .leg-near{left:13px;top:27px;transform:rotate(-5deg)}
-.scene-wrap .sky-flock .flock-leg:after{
-  content:"";position:absolute;left:-3px;top:-2px;width:5px;height:4px;
-  border-left:1.3px solid #b77b46;border-bottom:1.3px solid #b77b46;transform:rotate(-20deg);
-}
+.scene-wrap .sky-flock .flock-leg:after{content:"";position:absolute;left:-3px;top:-2px;width:5px;height:4px;border-left:1.3px solid #b77b46;border-bottom:1.3px solid #b77b46;transform:rotate(-20deg)}
 .scene-wrap .sky-flock .flock-bird:nth-child(2){translate:0 7px;scale:.88}
 .scene-wrap .sky-flock .flock-bird:nth-child(3){translate:0 -3px;scale:.76}
-.scene-wrap .sky-flock.flock-one{left:14%;top:88px;animation:flock-glide 9s ease-in-out infinite alternate}
-.scene-wrap .sky-flock.flock-two{left:58%;top:68px;scale:.8;animation:flock-glide 11s ease-in-out -4s infinite alternate}
-@keyframes flock-glide{from{translate:-14px 0}to{translate:26px -7px}}
-@keyframes bird-flight-flap{
-  from{transform:rotate(-43deg) scaleY(.82)}
-  to{transform:rotate(-13deg) scaleY(1.08)}
-}
+.scene-wrap .sky-flock.flock-one{left:-165px;top:88px;animation:flock-cross-forward 24s linear infinite}
+.scene-wrap .sky-flock.flock-two{left:calc(100% + 165px);top:68px;scale:.8;animation:flock-cross-reverse 29s linear -13s infinite}
+@keyframes flock-cross-forward{from{left:-165px;translate:0 0}to{left:calc(100% + 165px);translate:0 -13px}}
+@keyframes flock-cross-reverse{from{left:calc(100% + 165px);translate:0 0}to{left:-165px;translate:0 11px}}
+@keyframes bird-flight-flap{from{transform:rotate(-43deg) scaleY(.82)}to{transform:rotate(-13deg) scaleY(1.08)}}
 
-/* A freshwater turtle with a domed segmented shell, neck, four legs and a visible head. */
-.scene-wrap .water-turtle{
-  position:absolute;z-index:7;left:64%;top:373px;width:82px;height:46px;
-  filter:drop-shadow(0 2px 2px rgba(15,70,77,.2));
-  animation:turtle-drift 8s ease-in-out infinite alternate;
-}
-.scene-wrap .water-turtle .turtle-tail{
-  position:absolute;z-index:1;left:2px;top:25px;width:16px;height:8px;
-  background:#668c58;clip-path:polygon(100% 0,100% 100%,0 52%);
-}
-.scene-wrap .water-turtle .turtle-leg{
-  position:absolute;z-index:1;width:18px;height:10px;border-radius:60% 45% 55% 50%;
-  background:linear-gradient(145deg,#9abd70,#648b54);
-}
-.scene-wrap .water-turtle .leg-back-far{left:17px;top:1px;transform:rotate(-20deg);opacity:.92}
-.scene-wrap .water-turtle .leg-front-far{left:45px;top:1px;transform:rotate(-22deg);opacity:.92}
-.scene-wrap .water-turtle .leg-back-near{left:16px;top:30px;transform:rotate(18deg)}
-.scene-wrap .water-turtle .leg-front-near{left:45px;top:30px;transform:rotate(18deg)}
-.scene-wrap .water-turtle .turtle-leg:after{
-  content:"";position:absolute;left:1px;bottom:0;width:7px;height:4px;
-  border-left:1px solid rgba(232,241,184,.8);border-bottom:1px solid rgba(232,241,184,.8);
-  transform:rotate(-14deg);
-}
-.scene-wrap .water-turtle .turtle-plastron{
-  position:absolute;z-index:2;left:17px;top:23px;width:42px;height:13px;
-  border:2px solid #526f4b;border-top:0;border-radius:8% 8% 48% 48%;
-  background:linear-gradient(180deg,#d9d59a,#9caa70);
-}
-.scene-wrap .water-turtle .turtle-shell{
-  position:absolute;z-index:3;left:13px;top:2px;width:47px;height:29px;overflow:hidden;
-  border:2px solid #385f4b;border-radius:62% 62% 39% 39% / 78% 78% 28% 28%;
-  background:
-    linear-gradient(135deg,transparent 47%,rgba(231,239,173,.55) 49% 52%,transparent 54%),
-    radial-gradient(ellipse at 50% 20%,#a8bd78 0%,#799b5c 56%,#4f764e 100%);
-  box-shadow:inset 0 3px 0 rgba(240,248,194,.38),inset 0 -3px 0 rgba(38,79,54,.2);
-}
-.scene-wrap .water-turtle .scute{
-  position:absolute;width:13px;height:12px;border:1px solid rgba(52,92,59,.62);
-  border-radius:42% 48% 44% 48%;background:linear-gradient(145deg,rgba(205,218,145,.6),rgba(86,128,75,.16));
-}
-.scene-wrap .water-turtle .scute-one{left:3px;top:9px}
-.scene-wrap .water-turtle .scute-two{left:17px;top:2px}
-.scene-wrap .water-turtle .scute-three{right:2px;top:9px}
+/* Side-view freshwater turtle: domed segmented carapace, plastron, neck, head and four webbed feet. */
+.scene-wrap .water-turtle{position:absolute;z-index:7;left:64%;top:369px;width:91px;height:54px;filter:drop-shadow(0 2px 2px rgba(15,70,77,.2));animation:turtle-drift 8s ease-in-out infinite alternate}
+.scene-wrap .water-turtle .turtle-tail{position:absolute;z-index:1;left:4px;top:28px;width:17px;height:9px;background:linear-gradient(90deg,#547d50,#88a967);clip-path:polygon(100% 0,100% 100%,0 52%)}
+.scene-wrap .water-turtle .turtle-leg{position:absolute;z-index:1;width:20px;height:14px;border-radius:65% 42% 58% 48%;background:radial-gradient(ellipse at 12% 78%,#d8e5a1 0 1px,transparent 1.8px),radial-gradient(ellipse at 27% 91%,#d8e5a1 0 1px,transparent 1.8px),radial-gradient(ellipse at 43% 96%,#d8e5a1 0 1px,transparent 1.8px),linear-gradient(145deg,#b0cb7d 0%,#83a961 58%,#5c824e 100%);box-shadow:inset 1px 2px 0 rgba(239,250,193,.28)}
+.scene-wrap .water-turtle .leg-back-far{left:19px;top:2px;transform:rotate(-24deg) scale(.92);opacity:.92}
+.scene-wrap .water-turtle .leg-front-far{left:51px;top:2px;transform:rotate(-20deg) scale(.92);opacity:.92}
+.scene-wrap .water-turtle .leg-back-near{left:17px;top:34px;transform:rotate(18deg)}
+.scene-wrap .water-turtle .leg-front-near{left:50px;top:34px;transform:rotate(18deg)}
+.scene-wrap .water-turtle .turtle-leg:after{content:"";position:absolute;left:1px;bottom:1px;width:11px;height:5px;border-bottom:1px solid rgba(232,241,184,.9);border-radius:0 0 65% 50%;box-shadow:4px 1px 0 -0.2px rgba(232,241,184,.72),8px 0 0 -0.2px rgba(232,241,184,.62)}
+.scene-wrap .water-turtle .turtle-plastron{position:absolute;z-index:2;left:21px;top:27px;width:43px;height:13px;border:2px solid #526f4b;border-top:0;border-radius:8% 8% 48% 48%;background:linear-gradient(180deg,#e0dca6 0%,#c1c18a 58%,#929d68 100%);box-shadow:inset 0 -2px 0 rgba(68,91,57,.16)}
+.scene-wrap .water-turtle .turtle-shell{position:absolute;z-index:3;left:17px;top:1px;width:49px;height:31px;overflow:hidden;border:2px solid #385f4b;border-radius:62% 62% 39% 39% / 78% 78% 28% 28%;background:radial-gradient(ellipse at 50% 14%,rgba(218,232,164,.72),transparent 48%),linear-gradient(135deg,transparent 47%,rgba(231,239,173,.55) 49% 52%,transparent 54%),radial-gradient(ellipse at 50% 20%,#a8bd78 0%,#799b5c 56%,#4f764e 100%);box-shadow:inset 0 3px 0 rgba(240,248,194,.42),inset 0 -4px 0 rgba(38,79,54,.24),0 1px 0 rgba(41,78,54,.22)}
+.scene-wrap .water-turtle .scute{position:absolute;width:14px;height:13px;border:1px solid rgba(52,92,59,.68);border-radius:42% 48% 44% 48%;background:linear-gradient(145deg,rgba(218,229,159,.72),rgba(86,128,75,.2));box-shadow:inset 1px 1px 0 rgba(244,249,201,.25)}
+.scene-wrap .water-turtle .scute-one{left:2px;top:9px}
+.scene-wrap .water-turtle .scute-two{left:17px;top:1px}
+.scene-wrap .water-turtle .scute-three{right:1px;top:9px}
 .scene-wrap .water-turtle .scute-four{left:9px;top:18px}
-.scene-wrap .water-turtle .scute-five{right:9px;top:18px}
-.scene-wrap .water-turtle .turtle-neck{
-  position:absolute;z-index:3;left:52px;top:16px;width:12px;height:13px;
-  border-radius:45%;background:linear-gradient(90deg,#6e965d,#9fbd72);
-}
-.scene-wrap .water-turtle .turtle-head{
-  position:absolute;z-index:4;left:58px;top:10px;width:22px;height:18px;
-  border-radius:56% 48% 52% 47%;background:linear-gradient(145deg,#a4c477,#6f9a5b);
-  box-shadow:inset -2px -2px 0 rgba(37,82,50,.12),inset 2px 2px 0 rgba(240,255,193,.28);
-}
-.scene-wrap .water-turtle .turtle-eye{
-  position:absolute;left:13px;top:5px;width:3px;height:3px;border-radius:50%;
-  background:#203c2e;box-shadow:0 0 0 1px rgba(239,248,199,.6);
-}
-.scene-wrap .water-turtle .turtle-nostril{
-  position:absolute;right:3px;top:9px;width:2px;height:2px;border-radius:50%;background:#385a3e;
-}
-.scene-wrap .water-turtle .turtle-mouth{
-  position:absolute;right:1px;bottom:3px;width:8px;height:3px;
-  border-bottom:1px solid rgba(50,79,46,.72);border-radius:50%;
-}
+.scene-wrap .water-turtle .scute-five{right:8px;top:18px}
+.scene-wrap .water-turtle .turtle-neck{position:absolute;z-index:3;left:60px;top:18px;width:15px;height:14px;border-radius:45% 55% 50% 45%;background:linear-gradient(90deg,#668f58,#a6c578)}
+.scene-wrap .water-turtle .turtle-head{position:absolute;z-index:4;left:66px;top:10px;width:24px;height:20px;border-radius:56% 48% 52% 47%;background:linear-gradient(145deg,#b2ce7e 0%,#8dad66 58%,#668d53 100%);box-shadow:inset -2px -2px 0 rgba(37,82,50,.12),inset 2px 2px 0 rgba(240,255,193,.3)}
+.scene-wrap .water-turtle .turtle-eye{position:absolute;left:14px;top:5px;width:3.5px;height:3.5px;border-radius:50%;background:#203c2e;box-shadow:0 0 0 1px rgba(239,248,199,.6),0 0 2px rgba(24,55,38,.28)}
+.scene-wrap .water-turtle .turtle-nostril{position:absolute;right:3px;top:9px;width:2px;height:2px;border-radius:50%;background:#385a3e}
+.scene-wrap .water-turtle .turtle-mouth{position:absolute;right:1px;bottom:3px;width:8px;height:3px;border-bottom:1px solid rgba(50,79,46,.78);border-radius:50%}
 @keyframes turtle-drift{from{translate:0 0}to{translate:5px -2px}}
