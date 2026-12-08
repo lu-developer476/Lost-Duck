@@ -295,3 +295,30 @@ dialog .close{
   filter:blur(5px);
 }
 .scene-wrap .duck.baby:before{left:49px;width:104px;bottom:12px}
+
+
+/* Mama Pipa floats on the river instead of standing on visible feet. */
+.scene-wrap .duck.mother .duck-foot{
+  display:none;
+}
+.scene-wrap .duck.mother:before{
+  left:30px;
+  bottom:1px;
+  width:140px;
+  height:13px;
+  background:rgba(15,105,139,.24);
+  filter:blur(5px);
+}
+.scene-wrap .duck.mother:after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  left:22px;
+  bottom:-4px;
+  width:156px;
+  height:27px;
+  border:3px solid rgba(232,255,255,.72);
+  border-top-color:transparent;
+  border-radius:50%;
+  pointer-events:none;
+}
