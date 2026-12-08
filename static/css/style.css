@@ -581,41 +581,141 @@ dialog .close{
 }
 .scene-wrap .grass,.scene-wrap .reeds{z-index:8}
 
-/* Original bird symbols, rotated into side profile; the flocks cross and leave the scene. */
+/* Matching flying gulls, shared by both title scenes. */
 .scene-wrap .sky-flock{
   position:absolute;
   z-index:1;
   display:flex;
-  align-items:center;
-  gap:5px;
-  color:rgba(48,88,91,.82);
+  align-items:flex-start;
+  gap:2px;
   pointer-events:none;
-  will-change:left;
+  filter:drop-shadow(0 2px 2px rgba(45,72,54,.13));
+  animation:water-fish-drift 6s ease-in-out infinite alternate;
 }
-.scene-wrap .sky-flock i{
+.scene-wrap .sky-flock .flock-bird{
   position:relative;
   display:block;
-  width:16px;
-  height:11px;
+  flex:0 0 51px;
+  width:51px;
+  height:35px;
 }
-.scene-wrap .sky-flock i:before,
-.scene-wrap .sky-flock i:after{
+.scene-wrap .sky-flock .flock-body{
+  position:absolute;
+  z-index:2;
+  left:10px;
+  top:13px;
+  width:27px;
+  height:12px;
+  border-radius:60% 48% 48% 55%;
+  background:linear-gradient(145deg,#fffef7 0%,#f7eedc 70%,#dfcfb4 100%);
+  box-shadow:inset -2px -2px 0 rgba(95,72,42,.08),inset 2px 2px 0 rgba(255,255,255,.7);
+}
+.scene-wrap .sky-flock .flock-neck{
+  position:absolute;
+  z-index:3;
+  left:31px;
+  top:9px;
+  width:11px;
+  height:11px;
+  border-radius:45% 55% 40% 50%;
+  background:linear-gradient(145deg,#fffef7,#f1e5cc);
+}
+.scene-wrap .sky-flock .flock-head{
+  position:absolute;
+  z-index:5;
+  left:34px;
+  top:4px;
+  width:14px;
+  height:13px;
+  border-radius:54% 48% 48% 52%;
+  background:linear-gradient(145deg,#fffef8 0%,#f1e4c9 100%);
+  box-shadow:inset -1px -1px 0 rgba(95,72,42,.08),inset 2px 2px 0 rgba(255,255,255,.7);
+}
+.scene-wrap .sky-flock .flock-eye{
+  position:absolute;
+  z-index:6;
+  left:44px;
+  top:8px;
+  width:2.5px;
+  height:2.5px;
+  border-radius:50%;
+  background:#253342;
+}
+.scene-wrap .sky-flock .flock-beak{
+  position:absolute;
+  z-index:7;
+  left:46px;
+  top:9px;
+  width:9px;
+  height:5px;
+  background:linear-gradient(180deg,#ffc06b,#ed8737);
+  clip-path:polygon(0 0,100% 42%,10% 100%);
+}
+.scene-wrap .sky-flock .flock-tail{
+  position:absolute;
+  z-index:1;
+  left:1px;
+  top:14px;
+  width:13px;
+  height:10px;
+  background:#e8d7b5;
+  clip-path:polygon(100% 50%,0 0,28% 52%,0 100%);
+}
+.scene-wrap .sky-flock .flock-wing{
+  position:absolute;
+  width:25px;
+  height:17px;
+  border-radius:82% 12% 78% 18%;
+  clip-path:polygon(0 8%,45% 0,100% 28%,83% 62%,100% 100%,48% 82%,13% 100%);
+  transform-origin:82% 88%;
+}
+.scene-wrap .sky-flock .wing-far{
+  z-index:1;
+  left:14px;
+  top:2px;
+  background:linear-gradient(145deg,#d9c7a5,#bfa981);
+  animation:bird-flight-flap .58s ease-in-out -0.2s infinite alternate;
+}
+.scene-wrap .sky-flock .wing-near{
+  z-index:4;
+  left:17px;
+  top:0;
+  width:27px;
+  height:19px;
+  background:linear-gradient(145deg,#f7e7c9 0%,#d9c49d 100%);
+  animation:bird-flight-flap .58s ease-in-out infinite alternate;
+}
+.scene-wrap .sky-flock .flock-leg{
+  position:absolute;
+  z-index:1;
+  width:14px;
+  height:1.6px;
+  border-radius:2px;
+  background:#b77b46;
+  transform-origin:right center;
+}
+.scene-wrap .sky-flock .leg-far{left:10px;top:25px;transform:rotate(11deg)}
+.scene-wrap .sky-flock .leg-near{left:13px;top:27px;transform:rotate(-5deg)}
+.scene-wrap .sky-flock .flock-leg:after{
   content:"";
   position:absolute;
-  top:4px;
-  width:10px;
-  height:6px;
-  border-top:2px solid currentColor;
-  border-radius:100% 100% 0 0;
+  left:-3px;
+  top:-2px;
+  width:5px;
+  height:4px;
+  border-left:1.3px solid #b77b46;
+  border-bottom:1.3px solid #b77b46;
+  transform:rotate(-20deg);
 }
-.scene-wrap .sky-flock i:before{left:0;transform:rotate(22deg)}
-.scene-wrap .sky-flock i:after{right:0;transform:rotate(-22deg)}
-.scene-wrap .sky-flock i:nth-child(2){translate:0 4px;scale:.82}
-.scene-wrap .sky-flock i:nth-child(3){translate:0 -2px;scale:.72}
-.scene-wrap .sky-flock.flock-one{left:-55px;top:91px;animation:flock-cross-forward 24s linear infinite}
-.scene-wrap .sky-flock.flock-two{left:calc(100% + 55px);top:145px;scale:.78;animation:flock-cross-reverse 29s linear -13s infinite}
-@keyframes flock-cross-forward{from{left:-55px;translate:0 0}to{left:calc(100% + 55px);translate:0 -5px}}
-@keyframes flock-cross-reverse{from{left:calc(100% + 55px);translate:0 0}to{left:-55px;translate:0 5px}}
+.scene-wrap .sky-flock .flock-bird:nth-child(2){translate:0 7px;scale:.88}
+.scene-wrap .sky-flock .flock-bird:nth-child(3){translate:0 -3px;scale:.76}
+.scene-wrap .sky-flock.flock-one{left:18%;top:88px;animation:flock-glide 9s ease-in-out infinite alternate}
+.scene-wrap .sky-flock.flock-two{left:61%;top:68px;scale:.8;animation:flock-glide 11s ease-in-out -4s infinite alternate}
+@keyframes flock-glide{from{translate:-14px 0}to{translate:26px -7px}}
+@keyframes bird-flight-flap{
+  from{transform:rotate(-43deg) scaleY(.82)}
+  to{transform:rotate(-13deg) scaleY(1.08)}
+}
 
 /* Freshwater turtle swimming at the surface: shell partly exposed, lower body and paddling feet submerged. */
 .scene-wrap .water-turtle{position:absolute;z-index:5;left:64%;top:296px;width:91px;height:54px;filter:drop-shadow(0 2px 2px rgba(15,70,77,.2));animation:turtle-drift 8s ease-in-out infinite alternate}
@@ -693,4 +793,5 @@ dialog .close{
 }
 
 /* Turtle at the surface: keep the shell, head and four paddling feet visible. */
-.scene-wrap .water-turtle{top:278px!important;overflow:visible}
+.scene-wrap .water-turtle{top:302px!important;overflow:visible}
+.scene-wrap .water-turtle .turtle-tail{display:none!important}
