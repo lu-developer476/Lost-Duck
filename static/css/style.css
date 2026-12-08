@@ -596,6 +596,7 @@ dialog .close{
   display:block;
   width:16px;
   height:11px;
+  transform:rotate(90deg);
 }
 .scene-wrap .sky-flock i:before,
 .scene-wrap .sky-flock i:after{
