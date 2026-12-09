@@ -809,14 +809,7 @@ dialog .close{
 /* Final scene composition: one five-bird flock, two independent birds and clear wildlife spacing. */
 .scene-wrap .sky-flock .flock-bird:nth-child(6){display:none!important}
 
-.scene-wrap .water-turtle .turtle-neck{
-  left:54px!important;top:-3px!important;width:29px!important;height:20px!important;
-  z-index:4!important;border-radius:48% 52% 48% 48%!important;
-}
-.scene-wrap .water-turtle .turtle-head{
-  left:72px!important;top:-8px!important;width:27px!important;height:23px!important;
-  z-index:5!important;
-}
+/* Removed obsolete offsets that placed the neck on top of the shell. */
 .scene-wrap .c1{animation:scene-cloud-drift 12s ease-in-out -2s infinite alternate!important}
 .scene-wrap .c2{animation:scene-cloud-drift 14s ease-in-out -8s infinite alternate!important}
 
@@ -824,10 +817,10 @@ dialog .close{
 .scene-wrap .water-turtle{
   position:absolute;
   z-index:5;
-  left:16%!important;
-  top:295px!important;
-  width:118px;
-  height:70px;
+  left:14%;
+  top:292px;
+  width:144px;
+  height:76px;
   overflow:visible;
   filter:drop-shadow(0 2px 2px rgba(15,70,58,.2));
   animation:turtle-drift 8s ease-in-out infinite alternate;
@@ -838,10 +831,10 @@ dialog .close{
 .scene-wrap .water-turtle .turtle-neck{
   position:absolute;
   z-index:1;
-  left:53px;
-  top:13px;
-  width:43px;
-  height:18px;
+  left:55px;
+  top:28px;
+  width:69px;
+  height:19px;
   border-radius:48% 52% 50% 48%;
   background:linear-gradient(180deg,#b8d987 0%,#91b96a 70%,#709d58 100%);
   box-shadow:inset 1px 2px 0 rgba(239,255,190,.35),inset -2px -2px 0 rgba(46,83,48,.12);
@@ -850,9 +843,9 @@ dialog .close{
   position:absolute;
   z-index:2;
   left:8px;
-  top:10px;
-  width:74px;
-  height:43px;
+  top:12px;
+  width:82px;
+  height:48px;
   overflow:hidden;
   border:2px solid #3e674b;
   border-radius:58% 58% 40% 40% / 82% 82% 26% 26%;
@@ -878,18 +871,18 @@ dialog .close{
 .scene-wrap .water-turtle .turtle-head{
   position:absolute;
   z-index:3;
-  left:78px;
-  top:4px;
-  width:31px;
-  height:25px;
+  left:106px;
+  top:18px;
+  width:34px;
+  height:28px;
   border-radius:56% 49% 48% 52%;
   background:linear-gradient(145deg,#c5df91 0%,#a4c979 60%,#799e5d 100%);
   box-shadow:inset -2px -2px 0 rgba(37,82,50,.12),inset 2px 2px 0 rgba(246,255,205,.42);
 }
 .scene-wrap .water-turtle .turtle-eye{
   position:absolute;
-  left:17px;
-  top:6px;
+  left:20px;
+  top:7px;
   width:4px;
   height:4px;
   border-radius:50%;
