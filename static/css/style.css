@@ -820,13 +820,13 @@ dialog .close{
 .scene-wrap .c1{animation:scene-cloud-drift 12s ease-in-out -2s infinite alternate!important}
 .scene-wrap .c2{animation:scene-cloud-drift 14s ease-in-out -8s infinite alternate!important}
 
-/* Turtle connected to the waterline: visible head and neck meet the upper half of the shell. */
+/* Turtle anatomy: neck grows out from beneath the shell; the shell masks the neck root. */
 .scene-wrap .water-turtle{
   position:absolute;
   z-index:5;
   left:16%!important;
   top:295px!important;
-  width:114px;
+  width:118px;
   height:70px;
   overflow:visible;
   filter:drop-shadow(0 2px 2px rgba(15,70,58,.2));
@@ -835,6 +835,17 @@ dialog .close{
 .scene-wrap .water-turtle .turtle-tail,
 .scene-wrap .water-turtle .turtle-leg,
 .scene-wrap .water-turtle .turtle-plastron{display:none!important}
+.scene-wrap .water-turtle .turtle-neck{
+  position:absolute;
+  z-index:1;
+  left:53px;
+  top:13px;
+  width:43px;
+  height:18px;
+  border-radius:48% 52% 50% 48%;
+  background:linear-gradient(180deg,#b8d987 0%,#91b96a 70%,#709d58 100%);
+  box-shadow:inset 1px 2px 0 rgba(239,255,190,.35),inset -2px -2px 0 rgba(46,83,48,.12);
+}
 .scene-wrap .water-turtle .turtle-shell{
   position:absolute;
   z-index:2;
@@ -864,24 +875,13 @@ dialog .close{
 .scene-wrap .water-turtle .scute-three{right:7px;top:14px}
 .scene-wrap .water-turtle .scute-four{left:16px;top:27px}
 .scene-wrap .water-turtle .scute-five{right:16px;top:27px}
-.scene-wrap .water-turtle .turtle-neck{
-  position:absolute;
-  z-index:3;
-  left:54px;
-  top:4px;
-  width:36px;
-  height:18px;
-  border-radius:48% 52% 50% 48%;
-  background:linear-gradient(180deg,#b2d181 0%,#8eb765 70%,#6f9b58 100%);
-  box-shadow:inset 1px 2px 0 rgba(239,255,190,.35),inset -2px -2px 0 rgba(46,83,48,.12);
-}
 .scene-wrap .water-turtle .turtle-head{
   position:absolute;
-  z-index:4;
-  left:77px;
-  top:-6px;
+  z-index:3;
+  left:78px;
+  top:4px;
   width:31px;
-  height:28px;
+  height:25px;
   border-radius:56% 49% 48% 52%;
   background:linear-gradient(145deg,#c5df91 0%,#a4c979 60%,#799e5d 100%);
   box-shadow:inset -2px -2px 0 rgba(37,82,50,.12),inset 2px 2px 0 rgba(246,255,205,.42);
