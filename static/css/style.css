@@ -721,31 +721,6 @@ dialog .close{
   to{transform:rotate(-13deg) scaleY(1.08)}
 }
 
-/* Marsh frog floating at the waterline: eyes and head above the surface, torso and folded limbs below. */
-.scene-wrap .water-turtle{position:absolute;z-index:5;left:78%;top:322px;width:100px;height:54px;filter:drop-shadow(0 2px 2px rgba(15,70,77,.2));animation:turtle-drift 8s ease-in-out infinite alternate}
-.scene-wrap .water-turtle .turtle-tail{display:none;position:absolute;z-index:1;left:4px;top:28px;width:17px;height:9px;background:linear-gradient(90deg,#547d50,#88a967);clip-path:polygon(100% 0,100% 100%,0 52%)}
-.scene-wrap .water-turtle .turtle-leg{position:absolute;z-index:1;width:20px;height:14px;border-radius:65% 42% 58% 48%;background:radial-gradient(ellipse at 12% 78%,#d8e5a1 0 1px,transparent 1.8px),radial-gradient(ellipse at 27% 91%,#d8e5a1 0 1px,transparent 1.8px),radial-gradient(ellipse at 43% 96%,#d8e5a1 0 1px,transparent 1.8px),linear-gradient(145deg,#b0cb7d 0%,#83a961 58%,#5c824e 100%);box-shadow:inset 1px 2px 0 rgba(239,250,193,.28)}
-.scene-wrap .water-turtle .leg-back-far{left:19px;top:2px;transform:rotate(-24deg) scale(.92);opacity:.92}
-.scene-wrap .water-turtle .leg-front-far{left:51px;top:2px;transform:rotate(-20deg) scale(.92);opacity:.92}
-.scene-wrap .water-turtle .leg-back-near{left:17px;top:34px;transform:rotate(18deg)}
-.scene-wrap .water-turtle .leg-front-near{left:50px;top:34px;transform:rotate(18deg)}
-.scene-wrap .water-turtle .turtle-leg:after{content:"";position:absolute;left:1px;bottom:1px;width:11px;height:5px;border-bottom:1px solid rgba(232,241,184,.9);border-radius:0 0 65% 50%;box-shadow:4px 1px 0 -0.2px rgba(232,241,184,.72),8px 0 0 -0.2px rgba(232,241,184,.62)}
-.scene-wrap .water-turtle .turtle-plastron{position:absolute;z-index:2;left:19px;top:27px;width:47px;height:14px;border:2px solid #526f4b;border-top:0;border-radius:8% 8% 48% 48%;background:linear-gradient(180deg,#e0dca6 0%,#c1c18a 58%,#929d68 100%);box-shadow:inset 0 -2px 0 rgba(68,91,57,.16)}
-.scene-wrap .water-turtle .turtle-shell{position:absolute;z-index:3;left:17px;top:1px;width:53px;height:31px;overflow:hidden;border:2px solid #385f4b;border-radius:62% 62% 39% 39% / 78% 78% 28% 28%;background:radial-gradient(ellipse at 50% 14%,rgba(218,232,164,.72),transparent 48%),linear-gradient(135deg,transparent 47%,rgba(231,239,173,.55) 49% 52%,transparent 54%),radial-gradient(ellipse at 50% 20%,#a8bd78 0%,#799b5c 56%,#4f764e 100%);box-shadow:inset 0 3px 0 rgba(240,248,194,.42),inset 0 -4px 0 rgba(38,79,54,.24),0 1px 0 rgba(41,78,54,.22)}
-.scene-wrap .water-turtle .scute{position:absolute;width:14px;height:13px;border:1px solid rgba(52,92,59,.68);border-radius:42% 48% 44% 48%;background:linear-gradient(145deg,rgba(218,229,159,.72),rgba(86,128,75,.2));box-shadow:inset 1px 1px 0 rgba(244,249,201,.25)}
-.scene-wrap .water-turtle .scute-one{left:2px;top:9px}
-.scene-wrap .water-turtle .scute-two{left:17px;top:1px}
-.scene-wrap .water-turtle .scute-three{right:1px;top:9px}
-.scene-wrap .water-turtle .scute-four{left:9px;top:18px}
-.scene-wrap .water-turtle .scute-five{right:8px;top:18px}
-.scene-wrap .water-turtle .turtle-neck{position:absolute;z-index:4;left:55px;top:15px;width:25px;height:17px;border-radius:45% 55% 50% 45%;background:linear-gradient(90deg,#668f58,#a6c578)}
-.scene-wrap .water-turtle .turtle-head{position:absolute;z-index:5;left:70px;top:8px;width:25px;height:22px;border-radius:56% 48% 52% 47%;background:linear-gradient(145deg,#b2ce7e 0%,#8dad66 58%,#668d53 100%);box-shadow:inset -2px -2px 0 rgba(37,82,50,.12),inset 2px 2px 0 rgba(240,255,193,.3)}
-.scene-wrap .water-turtle .turtle-eye{position:absolute;left:14px;top:5px;width:3.5px;height:3.5px;border-radius:50%;background:#203c2e;box-shadow:0 0 0 1px rgba(239,248,199,.6),0 0 2px rgba(24,55,38,.28)}
-.scene-wrap .water-turtle .turtle-nostril{position:absolute;right:3px;top:9px;width:2px;height:2px;border-radius:50%;background:#385a3e}
-.scene-wrap .water-turtle .turtle-mouth{position:absolute;right:1px;bottom:3px;width:8px;height:3px;border-bottom:1px solid rgba(50,79,46,.78);border-radius:50%}
-@keyframes turtle-drift{from{translate:0 0}to{translate:5px -2px}}
-
-
 /* Independent wildlife cycles: enter from the left, pause, cross, leave, then repeat. */
 .scene-wrap{overflow:hidden}
 .scene-wrap .river .water-fish{
@@ -806,21 +781,6 @@ dialog .close{
   100%{left:calc(100% + 145px)}
 }
 
-/* Turtle at the surface: keep the shell, head and four paddling feet visible. */
-.scene-wrap .water-turtle{top:302px!important;overflow:visible}
-.scene-wrap .water-turtle .turtle-tail{display:none!important}
-
-
-/* Turtle swimming low in the river: only half the shell and the complete head stay above water. */
-.scene-wrap .water-turtle{top:322px!important;z-index:5!important}
-.scene-wrap .water-turtle .turtle-tail,
-.scene-wrap .water-turtle .turtle-leg,
-.scene-wrap .water-turtle .turtle-plastron{display:none!important}
-.scene-wrap .water-turtle .turtle-shell{top:0!important}
-.scene-wrap .water-turtle .turtle-neck{top:-6px!important}
-.scene-wrap .water-turtle .turtle-head{top:-11px!important;z-index:4!important}
-
-
 /* Moving clouds and light wind strokes across the title-scene sky. */
 .scene-wrap .scene-breeze{
   position:absolute;z-index:1;width:62px;height:29px;pointer-events:none;
@@ -848,7 +808,7 @@ dialog .close{
 
 /* Final scene composition: one five-bird flock, two independent birds and clear wildlife spacing. */
 .scene-wrap .sky-flock .flock-bird:nth-child(6){display:none!important}
-.scene-wrap .water-turtle{left:13%!important;top:322px!important}
+
 .scene-wrap .water-turtle .turtle-neck{
   left:54px!important;top:-3px!important;width:29px!important;height:20px!important;
   z-index:4!important;border-radius:48% 52% 48% 48%!important;
@@ -859,3 +819,92 @@ dialog .close{
 }
 .scene-wrap .c1{animation:scene-cloud-drift 12s ease-in-out -2s infinite alternate!important}
 .scene-wrap .c2{animation:scene-cloud-drift 14s ease-in-out -8s infinite alternate!important}
+
+
+/* Redesigned turtle: connected neck and head, with the upper shell emerging from the water. */
+.scene-wrap .water-turtle{
+  position:absolute;
+  z-index:5;
+  left:12%!important;
+  top:294px!important;
+  width:112px;
+  height:70px;
+  overflow:visible;
+  filter:drop-shadow(0 2px 2px rgba(15,70,58,.2));
+  animation:turtle-drift 8s ease-in-out infinite alternate;
+}
+.scene-wrap .water-turtle .turtle-tail,
+.scene-wrap .water-turtle .turtle-leg,
+.scene-wrap .water-turtle .turtle-plastron{display:none!important}
+.scene-wrap .water-turtle .turtle-neck{
+  position:absolute;
+  z-index:1;
+  left:56px;
+  top:22px;
+  width:36px;
+  height:18px;
+  border-radius:48% 52% 50% 48%;
+  background:linear-gradient(180deg,#a9c978 0%,#80a95d 70%,#638d51 100%);
+  box-shadow:inset 1px 2px 0 rgba(239,255,190,.35),inset -2px -2px 0 rgba(46,83,48,.12);
+}
+.scene-wrap .water-turtle .turtle-shell{
+  position:absolute;
+  z-index:2;
+  left:8px;
+  top:10px;
+  width:70px;
+  height:43px;
+  overflow:hidden;
+  border:2px solid #3e674b;
+  border-radius:58% 58% 40% 40% / 82% 82% 26% 26%;
+  background:
+    radial-gradient(ellipse at 48% 9%,rgba(232,244,184,.66),transparent 48%),
+    linear-gradient(145deg,#a9c47b 0%,#7e9f5c 58%,#4f7950 100%);
+  box-shadow:inset 0 3px 0 rgba(246,255,205,.48),inset 0 -4px 0 rgba(33,73,48,.22),0 2px 0 rgba(38,79,54,.16);
+}
+.scene-wrap .water-turtle .scute{
+  position:absolute;
+  width:17px;
+  height:15px;
+  border:1px solid rgba(53,91,57,.58);
+  border-radius:46% 48% 44% 48%;
+  background:linear-gradient(145deg,rgba(225,239,171,.68),rgba(88,132,77,.18));
+  box-shadow:inset 1px 1px 0 rgba(250,255,220,.3);
+}
+.scene-wrap .water-turtle .scute-one{left:7px;top:14px}
+.scene-wrap .water-turtle .scute-two{left:26px;top:4px}
+.scene-wrap .water-turtle .scute-three{right:7px;top:14px}
+.scene-wrap .water-turtle .scute-four{left:16px;top:27px}
+.scene-wrap .water-turtle .scute-five{right:16px;top:27px}
+.scene-wrap .water-turtle .turtle-head{
+  position:absolute;
+  z-index:3;
+  left:78px;
+  top:14px;
+  width:31px;
+  height:28px;
+  border-radius:56% 49% 48% 52%;
+  background:linear-gradient(145deg,#c0dc8c 0%,#9abd70 60%,#719954 100%);
+  box-shadow:inset -2px -2px 0 rgba(37,82,50,.12),inset 2px 2px 0 rgba(246,255,205,.42);
+}
+.scene-wrap .water-turtle .turtle-eye{
+  position:absolute;
+  left:17px;
+  top:6px;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#203c2e;
+  box-shadow:0 0 0 1px rgba(239,248,199,.72),0 0 2px rgba(24,55,38,.28);
+}
+.scene-wrap .water-turtle .turtle-nostril{
+  position:absolute;
+  right:5px;
+  top:11px;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:#385a3e;
+}
+.scene-wrap .water-turtle .turtle-mouth{display:none!important}
+@keyframes turtle-drift{from{translate:0 0}to{translate:5px -2px}}
