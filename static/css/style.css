@@ -816,14 +816,14 @@ dialog .close{
 /* Turtle anatomy: neck grows out from beneath the shell; the shell masks the neck root. */
 .scene-wrap .water-turtle{
   position:absolute;
-  z-index:5;
-  left:14%;
-  top:292px;
-  width:190px;
+  z-index:7;
+  left:6%;
+  top:330px;
+  width:150px;
   height:76px;
   overflow:visible;
   filter:drop-shadow(0 2px 2px rgba(15,70,58,.2));
-  animation:turtle-drift 5.5s ease-in-out infinite alternate;
+  animation:turtle-drift 6s ease-in-out infinite alternate;
 }
 .scene-wrap .water-turtle .turtle-tail,
 .scene-wrap .water-turtle .turtle-leg,
@@ -833,8 +833,8 @@ dialog .close{
   z-index:1;
   left:48px;
   top:28px;
-  width:88px;
-  height:19px;
+  width:64px;
+  height:18px;
   border-radius:48% 52% 50% 48%;
   background:linear-gradient(180deg,#b8d987 0%,#91b96a 70%,#709d58 100%);
   box-shadow:inset 1px 2px 0 rgba(239,255,190,.35),inset -2px -2px 0 rgba(46,83,48,.12);
@@ -903,14 +903,14 @@ dialog .close{
 }
 .scene-wrap .water-turtle .turtle-mouth{display:none!important}
 @keyframes turtle-drift{
-  from{translate:-2px 0}
-  to{translate:12px -4px}
+  from{translate:0 0}
+  to{translate:4px -2px}
 }
 @keyframes turtle-neck-cycle{
-  0%,12%,100%{transform:scaleX(.55) translateY(0)}
-  42%,70%{transform:scaleX(1.18) translateY(-14px)}
+  0%,18%,100%{transform:scaleX(.72) translateY(0)}
+  42%,65%{transform:scaleX(1.05) translateY(-11px)}
 }
 @keyframes turtle-head-cycle{
-  0%,12%,100%{left:91px;top:24px}
-  42%,70%{left:146px;top:2px}
+  0%,18%,100%{left:89px;top:23px}
+  42%,65%{left:107px;top:12px}
 }
