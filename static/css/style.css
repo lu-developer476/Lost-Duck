@@ -819,11 +819,11 @@ dialog .close{
   z-index:5;
   left:14%;
   top:292px;
-  width:150px;
+  width:190px;
   height:76px;
   overflow:visible;
   filter:drop-shadow(0 2px 2px rgba(15,70,58,.2));
-  animation:turtle-drift 8s ease-in-out infinite alternate;
+  animation:turtle-drift 5.5s ease-in-out infinite alternate;
 }
 .scene-wrap .water-turtle .turtle-tail,
 .scene-wrap .water-turtle .turtle-leg,
@@ -838,6 +838,8 @@ dialog .close{
   border-radius:48% 52% 50% 48%;
   background:linear-gradient(180deg,#b8d987 0%,#91b96a 70%,#709d58 100%);
   box-shadow:inset 1px 2px 0 rgba(239,255,190,.35),inset -2px -2px 0 rgba(46,83,48,.12);
+  transform-origin:0 50%;
+  animation:turtle-neck-cycle 8s cubic-bezier(.42,0,.58,1) infinite;
 }
 .scene-wrap .water-turtle .turtle-shell{
   position:absolute;
@@ -878,6 +880,7 @@ dialog .close{
   border-radius:56% 49% 48% 52%;
   background:linear-gradient(145deg,#c5df91 0%,#a4c979 60%,#799e5d 100%);
   box-shadow:inset -2px -2px 0 rgba(37,82,50,.12),inset 2px 2px 0 rgba(246,255,205,.42);
+  animation:turtle-head-cycle 8s cubic-bezier(.42,0,.58,1) infinite;
 }
 .scene-wrap .water-turtle .turtle-eye{
   position:absolute;
@@ -899,4 +902,15 @@ dialog .close{
   background:#385a3e;
 }
 .scene-wrap .water-turtle .turtle-mouth{display:none!important}
-@keyframes turtle-drift{from{translate:0 0}to{translate:5px -2px}}
+@keyframes turtle-drift{
+  from{translate:-2px 0}
+  to{translate:12px -4px}
+}
+@keyframes turtle-neck-cycle{
+  0%,12%,100%{transform:scaleX(.55) translateY(0)}
+  42%,70%{transform:scaleX(1.18) translateY(-14px)}
+}
+@keyframes turtle-head-cycle{
+  0%,12%,100%{left:91px;top:24px}
+  42%,70%{left:146px;top:2px}
+}
