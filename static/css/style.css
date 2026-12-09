@@ -844,3 +844,18 @@ dialog .close{
   18%,82%{opacity:.62}
   50%{translate:16px -3px;opacity:.8}
 }
+
+
+/* Final scene composition: one five-bird flock, two independent birds and clear wildlife spacing. */
+.scene-wrap .sky-flock .flock-bird:nth-child(6){display:none!important}
+.scene-wrap .water-turtle{left:13%!important;top:322px!important}
+.scene-wrap .water-turtle .turtle-neck{
+  left:54px!important;top:-3px!important;width:29px!important;height:20px!important;
+  z-index:4!important;border-radius:48% 52% 48% 48%!important;
+}
+.scene-wrap .water-turtle .turtle-head{
+  left:72px!important;top:-8px!important;width:27px!important;height:23px!important;
+  z-index:5!important;
+}
+.scene-wrap .c1{animation:scene-cloud-drift 12s ease-in-out -2s infinite alternate!important}
+.scene-wrap .c2{animation:scene-cloud-drift 14s ease-in-out -8s infinite alternate!important}
