@@ -841,16 +841,6 @@ dialog .close{
   box-shadow:inset 1px 2px 0 rgba(244,255,207,.28),0 1px 1px rgba(33,68,43,.16);
   clip-path:polygon(0 27%,15% 8%,34% 16%,49% 0,64% 15%,84% 9%,100% 35%,91% 70%,68% 100%,40% 88%,14% 76%);
 }
-.scene-wrap .water-turtle .leg-back-far{
-  left:12px;
-  top:0;
-  transform:rotate(-18deg);
-}
-.scene-wrap .water-turtle .leg-front-far{
-  left:64px;
-  top:0;
-  transform:rotate(18deg);
-}
 .scene-wrap .water-turtle .leg-back-near{
   left:12px;
   top:48px;
