@@ -974,3 +974,7 @@ body.game-view-active{overflow-x:hidden}
 .setup-choice span{min-height:40px;padding:6px 5px;font-size:11px}
 .setup-choice span b{font-size:12px}
 .setup-choice span small{font-size:9px}
+
+
+/* Mantener la proporción real 25:14 del bitmap al adaptarse al alto disponible. */
+#game-view .game-dialog canvas{width:auto;height:100%;max-width:100%;max-height:100%;aspect-ratio:25/14;object-fit:contain;justify-self:center}
