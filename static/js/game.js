@@ -82,23 +82,59 @@ function collect(o){if(o.type==='baby'){combo=elapsed-lastRescueAt<18000?Math.mi
 function drawRiver(t){
  const current=level();
  ctx.clearRect(0,0,GAME_WIDTH,GAME_HEIGHT);
- const sky=ctx.createLinearGradient(0,0,0,170);sky.addColorStop(0,current.id==='noche'?'#162d55':current.id==='atardecer'?'#f7b36e':'#8ed5e8');sky.addColorStop(1,current.id==='noche'?'#405b81':'#d4f0d9');ctx.fillStyle=sky;ctx.fillRect(0,0,GAME_WIDTH,170);
- ctx.fillStyle=current.id==='noche'?'#f5edc6':'#ffe08a';ctx.beginPath();ctx.arc(current.id==='atardecer'?760:790,58,current.id==='noche'?24:34,0,Math.PI*2);ctx.fill();
- if(current.id==='noche'){ctx.fillStyle='rgba(255,255,220,.8)';for(let i=0;i<34;i++){ctx.fillRect((i*137)%990,12+(i*47)%112,2,2);}}
- ctx.fillStyle=current.id==='atardecer'?'#8e786a':'#789d79';ctx.beginPath();ctx.moveTo(0,150);ctx.quadraticCurveTo(180,95,360,145);ctx.quadraticCurveTo(510,95,670,142);ctx.quadraticCurveTo(850,88,1000,145);ctx.lineTo(1000,220);ctx.lineTo(0,220);ctx.closePath();ctx.fill();
- ctx.fillStyle=current.id==='pantano'?'#47734e':'#639a63';ctx.fillRect(0,145,GAME_WIDTH,GAME_HEIGHT-145);
- // Two green banks frame a broad river that narrows toward the vanishing point.
- ctx.fillStyle=current.water;ctx.beginPath();ctx.moveTo(420,HORIZON_Y);ctx.lineTo(580,HORIZON_Y);ctx.bezierCurveTo(640,270,900,430,GAME_WIDTH,GAME_HEIGHT);ctx.lineTo(0,GAME_HEIGHT);ctx.bezierCurveTo(100,430,360,270,420,HORIZON_Y);ctx.closePath();ctx.fill();
- const waterShade=ctx.createLinearGradient(0,HORIZON_Y,0,GAME_HEIGHT);waterShade.addColorStop(0,'rgba(255,255,255,.12)');waterShade.addColorStop(.55,'rgba(4,54,86,.02)');waterShade.addColorStop(1,'rgba(3,43,72,.24)');ctx.fillStyle=waterShade;ctx.fill();
- // River banks and five perspective channels, echoing the converging Hugo rail layout.
- ctx.strokeStyle='rgba(232,255,244,.52)';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(420,HORIZON_Y);ctx.bezierCurveTo(360,275,100,430,0,GAME_HEIGHT);ctx.moveTo(580,HORIZON_Y);ctx.bezierCurveTo(640,275,900,430,GAME_WIDTH,GAME_HEIGHT);ctx.stroke();
- for(let boundary=0;boundary<4;boundary++){const topX=(laneX(boundary,HORIZON_Y)+laneX(boundary+1,HORIZON_Y))/2,bottomX=(laneX(boundary,GAME_HEIGHT)+laneX(boundary+1,GAME_HEIGHT))/2;ctx.strokeStyle='rgba(216,255,245,.34)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(topX,HORIZON_Y);ctx.bezierCurveTo(topX+(bottomX-topX)*.18,285,bottomX-(bottomX-topX)*.12,430,bottomX,GAME_HEIGHT);ctx.stroke();}
- // Perspective ripples grow farther apart and wider toward the foreground.
- for(let row=0;row<8;row++){const y=HORIZON_Y+22+row*52+((t*.035)%52);const p=perspectiveT(y);for(let column=0;column<5;column++){const x=laneX(column,y);ctx.strokeStyle=current.wave;ctx.lineWidth=1.5+2*p;ctx.beginPath();ctx.ellipse(x,y,7+18*p,2+5*p,0,0,Math.PI);ctx.stroke();}}
- // Reeds, rocks and shrubs stay on the riverbanks instead of covering the five channels.
- for(let side=0;side<2;side++){for(let i=0;i<7;i++){const y=175+i*57,x=side===0?Math.max(12,390-i*57):Math.min(988,610+i*57);ctx.fillStyle=i%2?'#457a4e':'#568b58';ctx.beginPath();ctx.arc(x,y,8+i*1.5,0,Math.PI*2);ctx.fill();if(current.id==='pantano'){ctx.strokeStyle='#315f48';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y+8);ctx.lineTo(x+(side===0?-8:8),y-24-i);ctx.stroke();}}}
- if(current.id==='atardecer'){ctx.fillStyle='rgba(126,76,65,.3)';ctx.beginPath();ctx.moveTo(0,210);ctx.lineTo(85,145);ctx.lineTo(175,190);ctx.lineTo(245,165);ctx.lineTo(310,230);ctx.closePath();ctx.fill();}
- if(current.id==='noche'){ctx.fillStyle='rgba(196,226,255,.18)';ctx.beginPath();ctx.arc(720,70,58,0,Math.PI*2);ctx.fill();}
+ // Keep the original full-screen river and its route-specific scenery.
+ ctx.fillStyle=current.water;
+ ctx.fillRect(0,0,GAME_WIDTH,GAME_HEIGHT);
+ if(current.id==='atardecer'){
+   ctx.fillStyle='rgba(255,213,112,.75)';
+   ctx.beginPath();ctx.arc(830,72,46,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='rgba(91,55,76,.25)';
+   ctx.fillRect(0,150,GAME_WIDTH,18);
+ }
+ if(current.id==='pantano'){
+   ctx.fillStyle='rgba(31,77,54,.38)';
+   for(let i=0;i<11;i++)ctx.fillRect(i*100,0,8,160);
+   ctx.fillStyle='#88b767';
+   for(let i=0;i<13;i++){
+     ctx.beginPath();
+     ctx.arc((i*81+33)%GAME_WIDTH,(i*59)%GAME_HEIGHT,13,0,Math.PI*2);
+     ctx.fill();
+   }
+ }
+ if(current.id==='noche'){
+   ctx.fillStyle='#fff4b3';
+   for(let i=0;i<24;i++)ctx.fillRect((i*89)%990,(i*61)%230,2,2);
+   ctx.fillStyle='rgba(236,246,255,.22)';
+   ctx.beginPath();ctx.arc(830,70,38,0,Math.PI*2);ctx.fill();
+ }
+ // Five perspective lanes: only the viewpoint changes; no new banks or landscape.
+ for(let boundary=0;boundary<4;boundary++){
+   const topX=(laneX(boundary,HORIZON_Y)+laneX(boundary+1,HORIZON_Y))/2;
+   const bottomX=(laneX(boundary,GAME_HEIGHT)+laneX(boundary+1,GAME_HEIGHT))/2;
+   ctx.strokeStyle='rgba(235,255,250,.22)';
+   ctx.lineWidth=2.2;
+   ctx.beginPath();
+   ctx.moveTo(topX,HORIZON_Y);
+   ctx.bezierCurveTo(topX+(bottomX-topX)*.18,285,bottomX-(bottomX-topX)*.12,430,bottomX,GAME_HEIGHT);
+   ctx.stroke();
+ }
+ // Keep the original moving water texture, positioned along the five lanes.
+ for(let row=0;row<9;row++){
+   const y=HORIZON_Y+18+row*49+((t*.035)%49);
+   const p=perspectiveT(y);
+   for(let column=0;column<5;column++){
+     const x=laneX(column,y);
+     ctx.strokeStyle=current.wave;
+     ctx.lineWidth=2+1.5*p;
+     ctx.beginPath();
+     ctx.ellipse(x,y,12+16*p,4+3*p,0,0,Math.PI);
+     ctx.stroke();
+   }
+ }
+ ctx.fillStyle=current.accent;
+ ctx.globalAlpha=.23;
+ ctx.fillRect(0,0,GAME_WIDTH,12);
+ ctx.globalAlpha=1;
 }
 function updateHud(){const current=level();$('.score b').textContent=Math.floor(score);$('.rescue b').textContent=rescued;$('.rescue-goal').textContent=gameMode==='rescate'?' · ∞':'';$('.timer b').textContent=gameMode==='contrarreloj'?`${Math.max(0,Math.ceil(60-elapsed/1000))}s`:`${Math.floor(elapsed/60e3)}:${String(Math.floor(elapsed/1000)%60).padStart(2,'0')}`;$('.combo b').textContent=`x${combo}`;$('.level-name').textContent=`Nivel ${levelNumber()}: ${current.name}`;$('.game-progress span').style.width=`${Math.min(100,(elapsed%45000)/450)}%`;}
 function frame(t){
