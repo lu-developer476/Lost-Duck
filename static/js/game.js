@@ -109,6 +109,14 @@ function drawRiver(t){
    ctx.fillStyle='rgba(236,246,255,.22)';
    ctx.beginPath();ctx.arc(830,70,38,0,Math.PI*2);ctx.fill();
  }
+ if(current.id==='cascada'){
+   const fall=ctx.createLinearGradient(0,HORIZON_Y,0,335);
+   fall.addColorStop(0,'rgba(235,255,255,.34)');fall.addColorStop(.62,'rgba(210,250,255,.2)');fall.addColorStop(1,'rgba(210,250,255,0)');
+   ctx.fillStyle=fall;ctx.fillRect(410,HORIZON_Y,180,190);
+   ctx.strokeStyle='rgba(231,255,255,.5)';ctx.lineWidth=9;
+   for(let x=425;x<=575;x+=30){ctx.beginPath();ctx.moveTo(x,HORIZON_Y);ctx.bezierCurveTo(x-12,210,x+12,270,x,315);ctx.stroke();}
+   ctx.fillStyle='rgba(230,255,255,.25)';ctx.beginPath();ctx.ellipse(500,315,115,18,0,0,Math.PI*2);ctx.fill();
+ }
  // Five perspective lanes: only the viewpoint changes; no new banks or landscape.
  for(let boundary=0;boundary<4;boundary++){
    const topX=(laneX(boundary,HORIZON_Y)+laneX(boundary+1,HORIZON_Y))/2;
