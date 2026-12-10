@@ -1,9 +1,50 @@
 const $ = (q) => document.querySelector(q);
-
-
-function closeModal(el){if(!el)return;if(el.id==='game')stopGame();el.classList.remove('show');el.setAttribute('aria-hidden','true');if(el.id==='game')document.body.classList.remove('game-open');}
-const modal=(id)=>{closeModal($('.modal.show'));const el=$('#'+id);el.classList.add('show');el.setAttribute('aria-hidden','false');if(id==='game')document.body.classList.add('game-open');};
-document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();modal(b.dataset.modal)}));document.querySelectorAll('.close').forEach(b=>b.addEventListener('click',()=>closeModal(b.closest('.modal'))));document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m)}));
+const homeView = $('#inicio');
+const gameView = $('#game-view');
+function setGameView(active, pushHistory = true){
+  homeView.hidden = active;
+  gameView.hidden = !active;
+  document.body.classList.toggle('game-view-active', active);
+  const target = active ? '#partida' : '#inicio';
+  if(pushHistory && location.hash !== target) history.pushState({screen: active ? 'game' : 'home'}, '', target);
+  if(active) window.scrollTo({top:0,behavior:'auto'});
+}
+function returnHomeView(){
+  stopGame();
+  document.querySelectorAll('.modal.show').forEach(closeModal);
+  if(location.hash === '#partida' && history.state?.screen === 'game') history.back();
+  else {
+    setGameView(false, false);
+    history.replaceState({screen:'home'}, '', `${location.pathname}${location.search}#inicio`);
+  }
+}
+window.addEventListener('popstate', () => {
+  const active = location.hash === '#partida';
+  setGameView(active, false);
+  if(!active){
+    stopGame();
+    document.querySelectorAll('.modal.show').forEach(closeModal);
+  }
+});
+if(location.hash === '#partida') setGameView(true, false);
+function closeModal(el){if(!el)return;el.classList.remove('show');el.setAttribute('aria-hidden','true');}
+function closePageModal(el){
+  if(!el)return;
+  const cancelSetup = el.id === 'setup' && !running;
+  closeModal(el);
+  if(cancelSetup) returnHomeView();
+}
+const modal=(id)=>{
+  closeModal($('.modal.show'));
+  if(id === 'setup') setGameView(true);
+  const el=$('#'+id);
+  el.classList.add('show');
+  el.setAttribute('aria-hidden','false');
+};
+document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();modal(b.dataset.modal)}));
+document.querySelectorAll('.modal .close').forEach(b=>b.addEventListener('click',()=>closePageModal(b.closest('.modal'))));
+document.querySelectorAll('[data-home-view]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();returnHomeView()}));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closePageModal(m)}));
 
 const soundSettings=(()=>{try{return {...{music:true,effects:true,musicVolume:35,effectsVolume:60},...JSON.parse(localStorage.getItem('pato-rescate-sound')||'{}')}}catch{return {music:true,effects:true,musicVolume:35,effectsVolume:60}}})();
 class RiverSounds{
@@ -38,8 +79,8 @@ function drawRiver(t){const current=level();ctx.clearRect(0,0,780,500);ctx.fillS
 function updateHud(){const current=level();$('.score b').textContent=Math.floor(score);$('.rescue b').textContent=rescued;$('.rescue-goal').textContent=gameMode==='rescate'?' · ∞':'';$('.timer b').textContent=gameMode==='contrarreloj'?`${Math.max(0,Math.ceil(60-elapsed/1000))}s`:`${Math.floor(elapsed/60e3)}:${String(Math.floor(elapsed/1000)%60).padStart(2,'0')}`;$('.combo b').textContent=`x${combo}`;$('.level-name').textContent=`Nivel ${levelNumber()}: ${current.name}`;$('.game-progress span').style.width=`${Math.min(100,(elapsed%45000)/450)}%`;}
 function frame(t){if(!running)return;if(paused){last=t;requestAnimationFrame(frame);return;}const delta=Math.min(32,t-last||16);last=t;elapsed+=delta;const stage=Math.floor(elapsed/45000);speed=Math.min(difficultyConfig.maxSpeed,difficultyConfig.baseSpeed+stage*difficultyConfig.step);drawRiver(t);const targetX=106+lane*142;drawDuck(targetX,410,1.15,level().duck);if(shield){ctx.strokeStyle='#e2ffff';ctx.lineWidth=5;ctx.beginPath();ctx.arc(targetX,397,43,0,7);ctx.stroke()}objects.forEach(o=>{o.y+=speed*delta/16;object(o);if(Math.abs(o.y-407)<34&&Math.abs(o.x-targetX)<47){collect(o);o.used=true;}});objects=objects.filter(o=>o.y<540&&!o.used);spawnTimer+=delta;while(spawnTimer>=difficultyConfig.spawnEvery){spawnTimer-=difficultyConfig.spawnEvery;addObject()}score+=.12*speed;updateHud();if(gameMode==='contrarreloj'&&elapsed>=60000)endGame(lives>0);else if(running)requestAnimationFrame(frame);}
 function getScores(){try{const scores=JSON.parse(localStorage.getItem('pato-rescate-scores')||'[]');return Array.isArray(scores)?scores.map(item=>typeof item==='number'?{name:'Pipa',score:item,rescued:0}:item).filter(item=>Number.isFinite(item.score)):[]}catch{return []}}function getStats(){try{return JSON.parse(localStorage.getItem('pato-rescate-stats')||'{"games":0,"ducks":0}')}catch{return {games:0,ducks:0}}}function saveScore(){const entry={name:playerName,score:Math.floor(score),rescued};const scores=[...getScores(),entry].sort((a,b)=>b.score-a.score).slice(0,5);const stats=getStats();stats.games=(stats.games||0)+1;stats.ducks=(stats.ducks||0)+rescued;localStorage.setItem('pato-rescate-scores',JSON.stringify(scores));localStorage.setItem('pato-rescate-stats',JSON.stringify(stats));renderScores(scores)}function renderScores(scores=getScores()){const stats=getStats(),list=$('#rank-list');$('#stat-games').textContent=stats.games||0;$('#stat-ducks').textContent=stats.ducks||0;$('#stat-best').textContent=(scores[0]?.score||0).toLocaleString('es-AR');list.replaceChildren();const defaults=[{name:'Juli',score:7480,rescued:0},{name:'Milo',score:6920,rescued:0}];[0,1].forEach(index=>{const entry=scores[index+3]||defaults[index],p=document.createElement('p'),rank=document.createElement('b'),name=document.createTextNode(`${entry.name}${entry.rescued?` · ${entry.rescued} 🦆`:''}`),points=document.createElement('span');rank.textContent=String(index+4);points.textContent=Number(entry.score||0).toLocaleString('es-AR');p.append(rank,name,points);list.append(p);});}
-function showResult(win){const result=$('#result');$('#result-title').textContent=win?'¡Tiempo cumplido!':'A remar una vez más';const detail=gameMode==='contrarreloj'?`En 60 segundos rescataste ${rescued} patitos`:`Navegaste ${Math.floor(elapsed/60000)} minuto${elapsed>=120000?'s':''} y rescataste ${rescued} patitos`;$('#result-message').textContent=`${detail} y sumaste ${Math.floor(score)} puntos.`;closeModal($('#game'));result.classList.add('show');result.setAttribute('aria-hidden','false');result.querySelector('.result-action').focus()}function endGame(win=false){if(finished)return;finished=true;running=false;sounds.stopMusic();sounds.effect('finish');saveScore();setTimeout(()=>showResult(win),120)}function stopGame(){running=false;paused=false;sounds.stopMusic();$('#game .pause-overlay').hidden=true;}function togglePause(){if(!running)return;paused=!paused;const overlay=$('#game .pause-overlay');overlay.hidden=!paused;$('.pause-game').textContent=paused?'▶':'Ⅱ';sounds.sync();sounds.effect(paused?'tap':'level');}
-function startGame(e){e.preventDefault();playerName=$('#player-name').value.trim().replace(/\s+/g,' ').slice(0,14)||'Pipa';$('#player-name').value=playerName;const difficulty=document.querySelector('input[name="difficulty"]:checked').value;gameMode=document.querySelector('input[name="mode"]:checked').value;routeStart=Number(document.querySelector('input[name="scene"]:checked').value);difficultyConfig=difficulties[difficulty];speed=difficultyConfig.baseSpeed;lane=2;score=0;rescued=0;lives=3;objects=[];spawnTimer=0;last=0;elapsed=0;shield=0;combo=1;lastRescueAt=-18000;nextDuckAt=9000+Math.random()*4000;finished=false;paused=false;$('.pause-game').textContent='Ⅱ';sounds.wake();sounds.effect('level');updateHud();running=true;modal('game');sounds.sync();requestAnimationFrame(frame)}
-$('#game-form').addEventListener('submit',startGame);$('.pause-game').addEventListener('click',togglePause);$('#game .pause-overlay').addEventListener('click',togglePause);window.addEventListener('keydown',e=>{if(e.key==='Escape'){const open=$('.modal.show');if(open)closeModal(open);return}if(!running)return;if(e.key===' '){e.preventDefault();togglePause()}if(!paused&&e.key==='ArrowLeft'){lane=Math.max(0,lane-1);sounds.effect('move');}if(!paused&&e.key==='ArrowRight'){lane=Math.min(4,lane+1);sounds.effect('move');}});$('#result .result-action').addEventListener('click',()=>closeModal($('#result')));renderScores();
+function showResult(win){const result=$('#result');$('#result-title').textContent=win?'¡Tiempo cumplido!':'A remar una vez más';const detail=gameMode==='contrarreloj'?`En 60 segundos rescataste ${rescued} patitos`:`Navegaste ${Math.floor(elapsed/60000)} minuto${elapsed>=120000?'s':''} y rescataste ${rescued} patitos`;$('#result-message').textContent=`${detail} y sumaste ${Math.floor(score)} puntos.`;result.classList.add('show');result.setAttribute('aria-hidden','false');result.querySelector('.result-action').focus()}function endGame(win=false){if(finished)return;finished=true;running=false;sounds.stopMusic();sounds.effect('finish');saveScore();setTimeout(()=>showResult(win),120)}function stopGame(){running=false;paused=false;sounds.stopMusic();$('#game .pause-overlay').hidden=true;}function togglePause(){if(!running)return;paused=!paused;const overlay=$('#game .pause-overlay');overlay.hidden=!paused;$('.pause-game').textContent=paused?'▶':'Ⅱ';sounds.sync();sounds.effect(paused?'tap':'level');}
+function startGame(e){e.preventDefault();playerName=$('#player-name').value.trim().replace(/\s+/g,' ').slice(0,14)||'Pipa';$('#player-name').value=playerName;const difficulty=document.querySelector('input[name="difficulty"]:checked').value;gameMode=document.querySelector('input[name="mode"]:checked').value;routeStart=Number(document.querySelector('input[name="scene"]:checked').value);difficultyConfig=difficulties[difficulty];speed=difficultyConfig.baseSpeed;lane=2;score=0;rescued=0;lives=3;objects=[];spawnTimer=0;last=0;elapsed=0;shield=0;combo=1;lastRescueAt=-18000;nextDuckAt=9000+Math.random()*4000;finished=false;paused=false;$('.pause-game').textContent='Ⅱ';sounds.wake();sounds.effect('level');updateHud();running=true;closeModal($('#setup'));setGameView(true);sounds.sync();requestAnimationFrame(frame)}
+$('#game-form').addEventListener('submit',startGame);$('.pause-game').addEventListener('click',togglePause);$('#game .pause-overlay').addEventListener('click',togglePause);window.addEventListener('keydown',e=>{if(e.key==='Escape'){const open=$('.modal.show');if(open)closePageModal(open);return}if(!running)return;if(e.key===' '){e.preventDefault();togglePause()}if(!paused&&e.key==='ArrowLeft'){lane=Math.max(0,lane-1);sounds.effect('move');}if(!paused&&e.key==='ArrowRight'){lane=Math.min(4,lane+1);sounds.effect('move');}});$('#result .result-action').addEventListener('click',()=>closeModal($('#result')));renderScores();
 
 $('#music-enabled').addEventListener('change',e=>{soundSettings.music=e.target.checked;sounds.wake();syncSoundControls();sounds.effect('tap');});$('#effects-enabled').addEventListener('change',e=>{soundSettings.effects=e.target.checked;sounds.wake();syncSoundControls();sounds.effect('tap');});['music','effects'].forEach(name=>{const input=$(`#${name}-volume`);input.addEventListener('input',()=>{soundSettings[`${name}Volume`]=Number(input.value);syncSoundControls();});});$('.sound-preview').addEventListener('click',()=>{sounds.wake();sounds.effect('rescue');});document.querySelectorAll('button, [data-modal]').forEach(button=>button.addEventListener('click',()=>{if(!button.closest('#sound'))sounds.effect('tap');}));syncSoundControls();
