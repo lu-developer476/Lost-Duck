@@ -36,14 +36,14 @@ function closePageModal(el){
 }
 const modal=(id)=>{
   closeModal($('.modal.show'));
-  if(id === 'setup') setGameView(true);
+  if(id === 'setup'){if(running)stopGame();setGameView(true);}
   const el=$('#'+id);
   el.classList.add('show');
   el.setAttribute('aria-hidden','false');
 };
 document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();modal(b.dataset.modal)}));
 document.querySelectorAll('.modal .close').forEach(b=>b.addEventListener('click',()=>closePageModal(b.closest('.modal'))));
-document.querySelectorAll('[data-home-view]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();returnHomeView()}));
+document.querySelectorAll('[data-home-view]').forEach(b=>b.addEventListener('click',e=>{if(gameView.hidden)return;e.preventDefault();returnHomeView()}));
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closePageModal(m)}));
 
 const soundSettings=(()=>{try{return {...{music:true,effects:true,musicVolume:35,effectsVolume:60},...JSON.parse(localStorage.getItem('pato-rescate-sound')||'{}')}}catch{return {music:true,effects:true,musicVolume:35,effectsVolume:60}}})();
