@@ -816,9 +816,9 @@ dialog .close{
 /* Turtle anatomy: neck grows out from beneath the shell; the shell masks the neck root. */
 .scene-wrap .water-turtle{
   position:absolute;
-  z-index:7;
-  left:6%;
-  top:330px;
+  z-index:9;
+  left:5%;
+  top:360px;
   width:150px;
   height:76px;
   overflow:visible;
@@ -838,8 +838,6 @@ dialog .close{
   border-radius:48% 52% 50% 48%;
   background:linear-gradient(180deg,#b8d987 0%,#91b96a 70%,#709d58 100%);
   box-shadow:inset 1px 2px 0 rgba(239,255,190,.35),inset -2px -2px 0 rgba(46,83,48,.12);
-  transform-origin:0 50%;
-  animation:turtle-neck-cycle 8s cubic-bezier(.42,0,.58,1) infinite;
 }
 .scene-wrap .water-turtle .turtle-shell{
   position:absolute;
@@ -873,14 +871,13 @@ dialog .close{
 .scene-wrap .water-turtle .turtle-head{
   position:absolute;
   z-index:3;
-  left:114px;
-  top:18px;
+  left:107px;
+  top:12px;
   width:36px;
   height:28px;
   border-radius:56% 49% 48% 52%;
   background:linear-gradient(145deg,#c5df91 0%,#a4c979 60%,#799e5d 100%);
   box-shadow:inset -2px -2px 0 rgba(37,82,50,.12),inset 2px 2px 0 rgba(246,255,205,.42);
-  animation:turtle-head-cycle 8s cubic-bezier(.42,0,.58,1) infinite;
 }
 .scene-wrap .water-turtle .turtle-eye{
   position:absolute;
@@ -891,6 +888,8 @@ dialog .close{
   border-radius:50%;
   background:#203c2e;
   box-shadow:0 0 0 1px rgba(239,248,199,.72),0 0 2px rgba(24,55,38,.28);
+  transform-origin:center;
+  animation:turtle-eye-blink 4.4s ease-in-out infinite;
 }
 .scene-wrap .water-turtle .turtle-nostril{
   position:absolute;
@@ -906,11 +905,7 @@ dialog .close{
   from{translate:0 0}
   to{translate:4px -2px}
 }
-@keyframes turtle-neck-cycle{
-  0%,18%,100%{transform:scaleX(.72) translateY(0)}
-  42%,65%{transform:scaleX(1.05) translateY(-11px)}
-}
-@keyframes turtle-head-cycle{
-  0%,18%,100%{left:89px;top:23px}
-  42%,65%{left:107px;top:12px}
+@keyframes turtle-eye-blink{
+  0%,92%,100%{transform:scaleY(1)}
+  94%,96%{transform:scaleY(.08)}
 }
