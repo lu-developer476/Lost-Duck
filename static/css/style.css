@@ -909,3 +909,27 @@ dialog .close{
   0%,92%,100%{transform:scaleY(1)}
   94%,96%{transform:scaleY(.08)}
 }
+
+
+/* Dedicated in-site gameplay view: keep only the shared navigation, game and footer. */
+#inicio[hidden],#game-view[hidden]{display:none!important}
+#game-view:not([hidden]){
+  display:grid;
+  place-items:center;
+  min-height:calc(100vh - 164px);
+  padding:14px 24px 20px;
+}
+.game-screen{width:min(100%,850px);margin:0 auto}
+.game-screen .game-dialog{
+  width:100%;
+  height:min(72vh,620px);
+  min-height:430px;
+  max-height:none;
+  margin:0;
+  padding:18px;
+  background:#143c61;
+  overflow:hidden;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+}
+body.game-view-active{overflow-x:hidden}
