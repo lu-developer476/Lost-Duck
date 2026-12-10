@@ -959,3 +959,9 @@ dialog .close{
   grid-template-rows:auto minmax(0,1fr) auto;
 }
 body.game-view-active{overflow-x:hidden}
+
+
+/* Landscape gameplay canvas with a wide, five-channel perspective river. */
+#game-view .game-screen{width:min(100%,1160px)}
+#game-view .game-dialog{height:min(78vh,760px);min-height:480px;padding:18px 22px}
+#game-view .game-dialog canvas{width:100%;height:100%;max-width:100%;object-fit:fill;aspect-ratio:25/14}
