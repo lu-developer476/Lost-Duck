@@ -965,3 +965,12 @@ body.game-view-active{overflow-x:hidden}
 #game-view .game-screen{width:min(100%,1160px)}
 #game-view .game-dialog{height:min(78vh,760px);min-height:480px;padding:18px 22px}
 #game-view .game-dialog canvas{width:100%;height:100%;max-width:100%;object-fit:fill;aspect-ratio:25/14}
+
+
+/* Cinco opciones por categoría: ampliar el modal y distribuir las tarjetas en dos columnas. */
+.modal .setup-dialog,.dialog.setup-dialog{width:min(92vw,900px);height:620px;min-height:620px;max-height:none;overflow:visible;padding:30px 34px}
+.setup-options{gap:12px}
+.setup-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.setup-choice span{min-height:40px;padding:6px 5px;font-size:11px}
+.setup-choice span b{font-size:12px}
+.setup-choice span small{font-size:9px}
