@@ -1014,3 +1014,189 @@ form.setup-form{gap:10px}
 .setup-choice span b{font-size:12px}
 .setup-choice span small{margin-top:3px;font-size:9px;line-height:1.15}
 .setup-submit{min-height:44px}
+
+
+/* Shared setup modal: identical desktop dimensions and centered content in both games. */
+#setup .setup-dialog,
+#game-modal.setup-dialog{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:min(94vw,1120px)!important;
+  height:min(520px,calc(100dvh - 40px))!important;
+  min-height:0!important;
+  max-height:calc(100dvh - 40px)!important;
+  margin:auto!important;
+  padding:24px 32px!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:28px!important;
+  background:var(--cream)!important;
+}
+#game-modal.setup-dialog[open]{display:flex!important}
+#setup .setup-dialog>.eyebrow,
+#game-modal.setup-dialog>.eyebrow{
+  width:100%;
+  margin:0 0 4px!important;
+  text-align:center!important;
+}
+#setup .setup-dialog h2,
+#game-modal.setup-dialog h2{
+  width:100%;
+  margin:0 0 10px!important;
+  text-align:center!important;
+  font:800 40px/1 'Baloo 2',sans-serif!important;
+  letter-spacing:-1px;
+}
+#setup form.setup-form,
+#game-modal form.setup-form{
+  display:flex!important;
+  flex:0 0 auto;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  width:100%!important;
+  max-width:1060px;
+  margin:0 auto!important;
+}
+#setup .setup-name,
+#game-modal .setup-name{
+  width:min(100%,440px)!important;
+  margin:0 auto!important;
+  text-align:center!important;
+}
+#setup .setup-name label,
+#game-modal .setup-name label{
+  display:block;
+  margin:0 0 5px!important;
+  text-align:center!important;
+}
+#setup .setup-name input,
+#game-modal .setup-name input{
+  width:100%!important;
+  text-align:center!important;
+}
+#setup .setup-name small,
+#game-modal .setup-name small{
+  display:block;
+  text-align:center!important;
+}
+#setup .setup-options,
+#game-modal .setup-options{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:100%!important;
+  max-width:1060px!important;
+  margin:0 auto!important;
+}
+#setup .setup-group,
+#game-modal .setup-group{
+  display:grid!important;
+  grid-template-columns:132px repeat(5,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+}
+#setup .setup-group>legend,
+#game-modal .setup-group>legend{
+  display:flex!important;
+  grid-column:1!important;
+  grid-row:1!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:center!important;
+  font-size:13px!important;
+  font-weight:900!important;
+}
+#setup .setup-choice-grid,
+#game-modal .setup-choice-grid{display:contents!important}
+#setup .setup-choice,
+#game-modal .setup-choice{display:block!important;min-width:0!important;margin:0!important}
+#setup .setup-choice span,
+#game-modal .setup-choice span{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:52px!important;
+  height:100%!important;
+  padding:6px 5px!important;
+  text-align:center!important;
+  line-height:1.15!important;
+  font-size:11px!important;
+}
+#setup .setup-choice span b,
+#game-modal .setup-choice span b{font-size:12px!important}
+#setup .setup-choice span small,
+#game-modal .setup-choice span small{
+  margin-top:3px!important;
+  font-size:9px!important;
+  line-height:1.15!important;
+}
+#setup .setup-submit,
+#game-modal .setup-submit{
+  display:block!important;
+  width:min(100%,340px)!important;
+  min-height:44px!important;
+  margin:2px auto 0!important;
+}
+
+/* Shared ready-to-play instruction dialog. */
+dialog.ready-modal{
+  width:min(500px,calc(100vw - 40px));
+  max-width:500px;
+  max-height:calc(100dvh - 40px);
+  margin:auto;
+  padding:38px;
+  border:0;
+  border-radius:28px;
+  background:var(--cream);
+  color:var(--ink);
+  box-shadow:0 20px 60px rgba(8,40,60,.3);
+  text-align:center;
+}
+dialog.ready-modal::backdrop{background:rgba(17,51,77,.52)}
+dialog.ready-modal h2{
+  margin:0 0 12px;
+  font:800 40px/.95 'Baloo 2',sans-serif;
+  letter-spacing:-1px;
+}
+dialog.ready-modal>p:not(.eyebrow){margin:0;line-height:1.5;font-weight:700}
+dialog.ready-modal ul{
+  margin:18px 0 25px;
+  padding-left:22px;
+  text-align:left;
+  line-height:1.5;
+  font-weight:700;
+}
+dialog.ready-modal .ready-icon{
+  display:grid;
+  place-items:center;
+  width:63px;
+  height:63px;
+  margin:0 auto 12px;
+  border-radius:21px;
+  background:var(--yellow);
+  font-size:35px;
+}
+dialog.ready-modal .primary,
+dialog.ready-modal .primary-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:180px;
+}
