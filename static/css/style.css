@@ -1651,3 +1651,42 @@ body.game-view-active > .site-copyright span {
 body.game-view-active .game-view-footer-spacer {
   display: none !important;
 }
+
+
+/* Center every textual element inside both gameplay panels. */
+body.game-view-active > #game-view .game-dialog {
+  grid-template-rows: 42px minmax(0, 1fr) 12px 42px !important;
+}
+body.game-view-active > #game-view .game-hud {
+  justify-content: center !important;
+  padding-right: 46px !important;
+  padding-left: 46px !important;
+  text-align: center !important;
+}
+body.game-view-active > #game-view .game-hud > * {
+  text-align: center !important;
+}
+body.game-view-active > #game-view .game-hud p:last-of-type {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  text-align: center !important;
+}
+body.game-view-active > #game-view .game-tip,
+body.game-view-active > #game-view .keyboard-tip {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 2px 12px !important;
+  line-height: 1.35 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow: hidden !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+}
+body.game-view-active > #game-view .keyboard-tip strong {
+  display: inline;
+  text-align: center;
+}
