@@ -1392,3 +1392,46 @@ dialog.ready-modal .primary-button{
   padding: 6px 5px !important;
   text-align: center !important;
 }
+
+
+/* Shared ready-to-play modal: identical dimensions in Lost Duck and Baby Otter. */
+dialog.ready-modal {
+  width: min(560px, calc(100vw - 40px)) !important;
+  min-width: 0 !important;
+  max-width: 560px !important;
+  height: min(520px, calc(100dvh - 40px)) !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 40px) !important;
+  box-sizing: border-box !important;
+  margin: auto !important;
+  padding: 34px 38px !important;
+  overflow: hidden !important;
+  text-align: center !important;
+}
+dialog.ready-modal[open] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+dialog.ready-modal .ready-icon {
+  flex: 0 0 63px !important;
+}
+dialog.ready-modal > .eyebrow,
+dialog.ready-modal > h2,
+dialog.ready-modal > p:not(.eyebrow),
+dialog.ready-modal > ul,
+dialog.ready-modal > button {
+  flex: 0 0 auto !important;
+}
+dialog.ready-modal > .eyebrow,
+dialog.ready-modal > h2,
+dialog.ready-modal > p:not(.eyebrow) {
+  width: 100% !important;
+  text-align: center !important;
+}
+dialog.ready-modal > ul {
+  width: 100% !important;
+  max-width: 100% !important;
+  text-align: left !important;
+}
