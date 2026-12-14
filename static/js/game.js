@@ -190,8 +190,8 @@ function prepareGame(e){
   };
   const sceneLabel=document.querySelector('input[name="scene"]:checked').nextElementSibling.textContent.trim();
   const difficultyLabel=document.querySelector('input[name="difficulty"]:checked').nextElementSibling.textContent.trim();
-  $('#ready-title').textContent=`${playerName}, ¡a navegar!`;
-  $('#ready-description').textContent=`${modeDescriptions[gameMode]} Escenario: ${sceneLabel}. Dificultad: ${difficultyLabel}.`;
+  $('#ready-title').textContent=`${playerName}, ¡a jugar!`;
+  $('#ready-mode-description').textContent=`${modeDescriptions[gameMode]} Escenario: ${sceneLabel}. Dificultad: ${difficultyLabel}.`;
   closeModal($('#setup'));
   readyModal.showModal();
 }
@@ -204,6 +204,6 @@ function startGame(){
 }
 $('#game-form').addEventListener('submit',prepareGame);
 $('#start-game').addEventListener('click',()=>{readyModal.close();startGame();});
-readyModal.addEventListener('cancel',e=>{e.preventDefault();readyModal.close();modal('setup');});$('.pause-game').addEventListener('click',togglePause);$('#game .pause-overlay').addEventListener('click',togglePause);window.addEventListener('keydown',e=>{if(e.key==='Escape'){const open=$('.modal.show');if(open)closePageModal(open);return}if(!running)return;if(e.key===' '){e.preventDefault();togglePause()}if(!paused&&e.key==='ArrowLeft'){lane=Math.max(0,lane-1);sounds.effect('move');}if(!paused&&e.key==='ArrowRight'){lane=Math.min(4,lane+1);sounds.effect('move');}});$('#result .result-action').addEventListener('click',()=>closeModal($('#result')));renderScores();
+readyModal.addEventListener('cancel',e=>{e.preventDefault();readyModal.close();modal('setup');});$('.pause-game').addEventListener('click',togglePause);$('#game .pause-overlay').addEventListener('click',togglePause);window.addEventListener('keydown',e=>{if(e.key==='Escape'){const open=$('.modal.show');if(open)closePageModal(open);return}if(!running)return;if(e.key.toLowerCase()==='p'&&!e.repeat){e.preventDefault();togglePause();}if(!paused&&e.key==='ArrowLeft'){lane=Math.max(0,lane-1);sounds.effect('move');}if(!paused&&e.key==='ArrowRight'){lane=Math.min(4,lane+1);sounds.effect('move');}});$('#result .result-action').addEventListener('click',()=>closeModal($('#result')));renderScores();
 
 $('#music-enabled').addEventListener('change',e=>{soundSettings.music=e.target.checked;sounds.wake();syncSoundControls();sounds.effect('tap');});$('#effects-enabled').addEventListener('change',e=>{soundSettings.effects=e.target.checked;sounds.wake();syncSoundControls();sounds.effect('tap');});['music','effects'].forEach(name=>{const input=$(`#${name}-volume`);input.addEventListener('input',()=>{soundSettings[`${name}Volume`]=Number(input.value);syncSoundControls();});});$('.sound-preview').addEventListener('click',()=>{sounds.wake();sounds.effect('rescue');});document.querySelectorAll('button, [data-modal]').forEach(button=>button.addEventListener('click',()=>{if(!button.closest('#sound'))sounds.effect('tap');}));syncSoundControls();
