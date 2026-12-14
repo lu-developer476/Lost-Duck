@@ -1435,3 +1435,219 @@ dialog.ready-modal > ul {
   max-width: 100% !important;
   text-align: left !important;
 }
+
+
+/* Unified and centered desktop gameplay layout — Lost Duck / Baby Otter. */
+html:has(body.game-view-active) {
+  height: 100%;
+  overflow: hidden;
+}
+body.game-view-active {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+body.game-view-active > .topbar {
+  flex: 0 0 84px;
+  height: 84px;
+  min-height: 84px;
+  width: 100%;
+  margin: 0 auto !important;
+}
+body.game-view-active > #game-view:not([hidden]) {
+  display: flex !important;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 8px clamp(10px, 2vw, 24px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+body.game-view-active > #game-view .game-screen {
+  display: flex;
+  flex: 0 1 1160px;
+  align-items: stretch;
+  justify-content: center;
+  width: min(100%, 1160px);
+  height: min(100%, 900px);
+  min-width: 0;
+  min-height: 0;
+  max-height: 900px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+body.game-view-active > #game-view .game-dialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 42px minmax(0, 1fr) 12px 24px;
+  row-gap: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 12px 18px;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-radius: 26px;
+  background: #143c61;
+  box-shadow: 0 12px 28px rgba(17, 55, 79, .2);
+}
+body.game-view-active > #game-view .game-hud {
+  display: flex;
+  grid-row: 1;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(6px, .8vw, 12px);
+  width: 100%;
+  height: 42px;
+  min-height: 42px;
+  margin: 0;
+  padding: 0 46px 0 2px;
+  box-sizing: border-box;
+  color: #fff7e7;
+  font-size: clamp(11px, .95vw, 15px);
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+body.game-view-active > #game-view .game-hud p {
+  margin: 0;
+  flex: 0 0 auto;
+  color: #fff7e7;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+body.game-view-active > #game-view .game-hud p:last-of-type {
+  flex: 1 1 150px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.game-view-active > #game-view .game-hud .pause-button,
+body.game-view-active > #game-view .game-hud .restart-button,
+body.game-view-active > #game-view .game-hud .pause-game {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 10px;
+  font: 900 12px Nunito, sans-serif;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+body.game-view-active > #game-view .game-hud .pause-button,
+body.game-view-active > #game-view .game-hud .pause-game {
+  background: #285d7c;
+  color: #fff;
+}
+body.game-view-active > #game-view .game-hud .restart-button {
+  background: #ffd34e;
+  color: #173a5e;
+}
+body.game-view-active > #game-view .canvas-frame {
+  display: grid;
+  grid-row: 2;
+  place-items: center;
+  align-self: stretch;
+  justify-self: stretch;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 4px solid #fff;
+  border-radius: 18px;
+  background: #4fbfd1;
+  box-shadow: 0 5px 0 rgba(5, 22, 36, .16);
+}
+body.game-view-active > #game-view .canvas-frame canvas {
+  display: block;
+  align-self: center;
+  justify-self: center;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 25 / 14;
+  object-fit: contain;
+  border-radius: 13px;
+}
+body.game-view-active > #game-view .game-dialog > canvas {
+  align-self: center;
+  justify-self: center;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 25 / 14;
+  object-fit: contain;
+}
+body.game-view-active > #game-view .game-progress {
+  grid-row: 3;
+  align-self: center;
+  width: calc(100% - 4px);
+  height: 6px;
+  margin: 0 2px;
+  border-radius: 99px;
+  overflow: hidden;
+}
+body.game-view-active > #game-view .game-tip,
+body.game-view-active > #game-view .keyboard-tip {
+  grid-row: 4;
+  align-self: center;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  padding: 0 4px;
+  color: #c6e9e8;
+  font-size: clamp(10px, .9vw, 12px);
+  font-weight: 800;
+  line-height: 24px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.game-view-active > #game-view .keyboard-tip strong {
+  color: #fff1b8;
+}
+body.game-view-active > #game-view .game-dialog > .close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 5;
+}
+body.game-view-active > .site-copyright {
+  display: flex !important;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 42px;
+  margin: 0 auto !important;
+  padding: 7px 12px !important;
+  box-sizing: border-box;
+  line-height: 1.3;
+}
+body.game-view-active > .site-copyright span {
+  font-size: 12px;
+}
+body.game-view-active .game-view-footer-spacer {
+  display: none !important;
+}
