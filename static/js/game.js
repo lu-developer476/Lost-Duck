@@ -155,22 +155,7 @@ function drawRiver(t){
    ctx.fillStyle='#ff91a5';ctx.beginPath();ctx.arc(2,-3,5,0,Math.PI*2);ctx.fill();ctx.restore();
  };
  drawLily(92,245,.8);drawLily(910,365,.72);
- // Five perspective lanes retain their original coordinates and behavior.
- for(let boundary=0;boundary<4;boundary++){
-   const topX=(laneX(boundary,HORIZON_Y)+laneX(boundary+1,HORIZON_Y))/2;
-   const bottomX=(laneX(boundary,GAME_HEIGHT)+laneX(boundary+1,GAME_HEIGHT))/2;
-   ctx.strokeStyle='rgba(235,255,250,.25)';ctx.lineWidth=2.2;ctx.beginPath();
-   ctx.moveTo(topX,HORIZON_Y);
-   ctx.bezierCurveTo(topX+(bottomX-topX)*.18,285,bottomX-(bottomX-topX)*.12,430,bottomX,GAME_HEIGHT);
-   ctx.stroke();
- }
- for(let row=0;row<9;row++){
-   const y=HORIZON_Y+18+row*49+((t*.035)%49),p=perspectiveT(y);
-   for(let column=0;column<5;column++){
-     const x=laneX(column,y);ctx.strokeStyle=current.wave;ctx.lineWidth=2+1.5*p;
-     ctx.beginPath();ctx.ellipse(x,y,12+16*p,4+3*p,0,0,Math.PI);ctx.stroke();
-   }
- }
+ // Keep the turquoise river visually uninterrupted; lane movement remains logical.
  ctx.fillStyle=current.accent;ctx.globalAlpha=.23;ctx.fillRect(0,0,GAME_WIDTH,12);ctx.globalAlpha=1;
 }
 function updateHud(){const current=level(),duration=modeDuration();$('.score b').textContent=Math.floor(score);$('.rescue b').textContent=rescued;$('.rescue-goal').textContent=gameMode==='rescate'?' · ∞':gameMode==='coleccion'?' / 10':'';$('.timer b').textContent=duration?`${Math.max(0,Math.ceil((duration-elapsed)/1000))}s`:`${Math.floor(elapsed/60e3)}:${String(Math.floor(elapsed/1000)%60).padStart(2,'0')}`;$('.combo b').textContent=`x${combo}`;$('.level-name').textContent=gameMode==='oleadas'?`Oleada ${Math.min(5,Math.floor(elapsed/45000)+1)} / 5`:`Nivel ${levelNumber()}: ${current.name}`;$('.game-progress span').style.width=`${duration?Math.min(100,elapsed/duration*100):Math.min(100,(elapsed%45000)/450)}%`;}
