@@ -84,30 +84,48 @@ function collect(o){if(o.type==='baby'){combo=elapsed-lastRescueAt<18000?Math.mi
 function drawRiver(t){
  const current=level();
  ctx.clearRect(0,0,GAME_WIDTH,GAME_HEIGHT);
- // Keep the original full-screen river and its route-specific scenery.
- ctx.fillStyle=current.water;
- ctx.fillRect(0,0,GAME_WIDTH,GAME_HEIGHT);
+ const sky=ctx.createLinearGradient(0,0,0,HORIZON_Y);
+ sky.addColorStop(0,'#bceceb');
+ sky.addColorStop(1,'#d9efdc');
+ ctx.fillStyle=sky;
+ ctx.fillRect(0,0,GAME_WIDTH,HORIZON_Y);
+ // Hero-style sun, soft clouds and layered green riverbanks.
+ ctx.fillStyle='rgba(255,214,91,.96)';
+ ctx.beginPath();ctx.arc(830,58,34,0,Math.PI*2);ctx.fill();
+ const cloud=(x,y,s=1)=>{
+   ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='rgba(255,253,245,.94)';
+   ctx.beginPath();ctx.arc(0,8,17,Math.PI,0);ctx.arc(18,0,22,Math.PI,0);ctx.arc(39,8,16,Math.PI,0);ctx.lineTo(55,16);ctx.lineTo(-17,16);ctx.closePath();ctx.fill();ctx.restore();
+ };
+ cloud(125,55,.9);cloud(610,95,.68);
+ const bank=ctx.createLinearGradient(0,95,0,HORIZON_Y);
+ bank.addColorStop(0,'#a8d59a');bank.addColorStop(1,'#6eae79');
+ ctx.fillStyle=bank;ctx.beginPath();ctx.moveTo(0,116);
+ ctx.bezierCurveTo(160,95,245,130,365,112);
+ ctx.bezierCurveTo(520,88,665,126,790,108);
+ ctx.bezierCurveTo(880,94,940,105,GAME_WIDTH,112);
+ ctx.lineTo(GAME_WIDTH,HORIZON_Y);ctx.lineTo(0,HORIZON_Y);ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(66,139,91,.45)';
+ for(let i=0;i<18;i++){const x=i*61+12;ctx.beginPath();ctx.arc(x,116+(i%3)*5,17+(i%2)*5,Math.PI,0);ctx.fill();}
+ const water=ctx.createLinearGradient(0,HORIZON_Y,0,GAME_HEIGHT);
+ water.addColorStop(0,current.water);water.addColorStop(1,'#238eae');
+ ctx.fillStyle=water;ctx.fillRect(0,HORIZON_Y,GAME_WIDTH,GAME_HEIGHT-HORIZON_Y);
+ // Subtle translucent riverbanks frame the playable water without changing lane geometry.
+ ctx.fillStyle='rgba(133,190,132,.52)';
+ ctx.beginPath();ctx.moveTo(0,HORIZON_Y);ctx.lineTo(90,HORIZON_Y);ctx.bezierCurveTo(60,280,34,430,0,GAME_HEIGHT);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(GAME_WIDTH,HORIZON_Y);ctx.lineTo(GAME_WIDTH-90,HORIZON_Y);ctx.bezierCurveTo(GAME_WIDTH-60,280,GAME_WIDTH-34,430,GAME_WIDTH,GAME_HEIGHT);ctx.closePath();ctx.fill();
  if(current.id==='atardecer'){
-   ctx.fillStyle='rgba(255,213,112,.75)';
-   ctx.beginPath();ctx.arc(830,72,46,0,Math.PI*2);ctx.fill();
-   ctx.fillStyle='rgba(91,55,76,.25)';
-   ctx.fillRect(0,150,GAME_WIDTH,18);
+   ctx.fillStyle='rgba(255,213,112,.2)';ctx.beginPath();ctx.ellipse(830,185,95,20,0,0,Math.PI*2);ctx.fill();
  }
  if(current.id==='pantano'){
-   ctx.fillStyle='rgba(31,77,54,.38)';
-   for(let i=0;i<11;i++)ctx.fillRect(i*100,0,8,160);
-   ctx.fillStyle='#88b767';
-   for(let i=0;i<13;i++){
-     ctx.beginPath();
-     ctx.arc((i*81+33)%GAME_WIDTH,(i*59)%GAME_HEIGHT,13,0,Math.PI*2);
-     ctx.fill();
-   }
+   ctx.strokeStyle='rgba(55,112,73,.78)';ctx.lineWidth=4;
+   for(let x=24;x<GAME_WIDTH;x+=92){ctx.beginPath();ctx.moveTo(x,HORIZON_Y+3);ctx.lineTo(x-5,104);ctx.stroke();}
+   ctx.fillStyle='rgba(136,183,103,.85)';
+   for(let i=0;i<13;i++){ctx.beginPath();ctx.arc((i*81+33)%GAME_WIDTH,190+(i*59)%280,8,0,Math.PI*2);ctx.fill();}
  }
  if(current.id==='noche'){
-   ctx.fillStyle='#fff4b3';
-   for(let i=0;i<24;i++)ctx.fillRect((i*89)%990,(i*61)%230,2,2);
-   ctx.fillStyle='rgba(236,246,255,.22)';
-   ctx.beginPath();ctx.arc(830,70,38,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='rgba(255,244,179,.85)';
+   for(let i=0;i<24;i++)ctx.fillRect((i*89)%990,(i*61)%125,2,2);
+   ctx.fillStyle='rgba(236,246,255,.22)';ctx.beginPath();ctx.arc(830,58,38,0,Math.PI*2);ctx.fill();
  }
  if(current.id==='cascada'){
    const fall=ctx.createLinearGradient(0,HORIZON_Y,0,335);
@@ -117,34 +135,23 @@ function drawRiver(t){
    for(let x=425;x<=575;x+=30){ctx.beginPath();ctx.moveTo(x,HORIZON_Y);ctx.bezierCurveTo(x-12,210,x+12,270,x,315);ctx.stroke();}
    ctx.fillStyle='rgba(230,255,255,.25)';ctx.beginPath();ctx.ellipse(500,315,115,18,0,0,Math.PI*2);ctx.fill();
  }
- // Five perspective lanes: only the viewpoint changes; no new banks or landscape.
+ // Five perspective lanes retain their original coordinates and behavior.
  for(let boundary=0;boundary<4;boundary++){
    const topX=(laneX(boundary,HORIZON_Y)+laneX(boundary+1,HORIZON_Y))/2;
    const bottomX=(laneX(boundary,GAME_HEIGHT)+laneX(boundary+1,GAME_HEIGHT))/2;
-   ctx.strokeStyle='rgba(235,255,250,.22)';
-   ctx.lineWidth=2.2;
-   ctx.beginPath();
+   ctx.strokeStyle='rgba(235,255,250,.25)';ctx.lineWidth=2.2;ctx.beginPath();
    ctx.moveTo(topX,HORIZON_Y);
    ctx.bezierCurveTo(topX+(bottomX-topX)*.18,285,bottomX-(bottomX-topX)*.12,430,bottomX,GAME_HEIGHT);
    ctx.stroke();
  }
- // Keep the original moving water texture, positioned along the five lanes.
  for(let row=0;row<9;row++){
-   const y=HORIZON_Y+18+row*49+((t*.035)%49);
-   const p=perspectiveT(y);
+   const y=HORIZON_Y+18+row*49+((t*.035)%49),p=perspectiveT(y);
    for(let column=0;column<5;column++){
-     const x=laneX(column,y);
-     ctx.strokeStyle=current.wave;
-     ctx.lineWidth=2+1.5*p;
-     ctx.beginPath();
-     ctx.ellipse(x,y,12+16*p,4+3*p,0,0,Math.PI);
-     ctx.stroke();
+     const x=laneX(column,y);ctx.strokeStyle=current.wave;ctx.lineWidth=2+1.5*p;
+     ctx.beginPath();ctx.ellipse(x,y,12+16*p,4+3*p,0,0,Math.PI);ctx.stroke();
    }
  }
- ctx.fillStyle=current.accent;
- ctx.globalAlpha=.23;
- ctx.fillRect(0,0,GAME_WIDTH,12);
- ctx.globalAlpha=1;
+ ctx.fillStyle=current.accent;ctx.globalAlpha=.23;ctx.fillRect(0,0,GAME_WIDTH,12);ctx.globalAlpha=1;
 }
 function updateHud(){const current=level(),duration=modeDuration();$('.score b').textContent=Math.floor(score);$('.rescue b').textContent=rescued;$('.rescue-goal').textContent=gameMode==='rescate'?' · ∞':gameMode==='coleccion'?' / 10':'';$('.timer b').textContent=duration?`${Math.max(0,Math.ceil((duration-elapsed)/1000))}s`:`${Math.floor(elapsed/60e3)}:${String(Math.floor(elapsed/1000)%60).padStart(2,'0')}`;$('.combo b').textContent=`x${combo}`;$('.level-name').textContent=gameMode==='oleadas'?`Oleada ${Math.min(5,Math.floor(elapsed/45000)+1)} / 5`:`Nivel ${levelNumber()}: ${current.name}`;$('.game-progress span').style.width=`${duration?Math.min(100,elapsed/duration*100):Math.min(100,(elapsed%45000)/450)}%`;}
 function frame(t){
