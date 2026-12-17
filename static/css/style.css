@@ -2245,3 +2245,10 @@ body.game-view-active > #game-view .game-dialog { padding-bottom:0 !important; r
 body.game-view-active > #game-view .game-tip {
   margin:0 !important; padding:0 !important; height:auto !important; min-height:0 !important; line-height:1.2 !important;
 }
+
+/* Visual quality pass: Hero-inspired depth, cleaner game framing and dimensional water scenes. */
+.canvas-frame{position:relative;isolation:isolate;border-color:#fff!important;box-shadow:0 8px 0 rgba(8,48,67,.16),0 18px 38px rgba(8,48,67,.16),inset 0 0 0 1px rgba(255,255,255,.55)!important;background:linear-gradient(145deg,#b8e9df,#4fbfd1 52%,#176f87)!important}
+.canvas-frame:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -22px 34px rgba(7,50,72,.08);z-index:2}
+#river-game,#otter-canvas{filter:saturate(1.06) contrast(1.025);}
+.scene-wrap{isolation:isolate;box-shadow:inset 0 -34px 48px rgba(18,86,98,.12),0 18px 36px rgba(39,104,106,.08)}
+.scene-wrap:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 36%,rgba(15,88,105,.07));z-index:8}
