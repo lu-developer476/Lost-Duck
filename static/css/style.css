@@ -1934,3 +1934,50 @@ body.game-view-active > #game-view .game-hud button {
   text-align: center !important;
   white-space: nowrap !important;
 }
+
+/* Shared gameplay presentation: matching guide dimensions and outlined blue game panels. */
+.modal .guide-dialog{
+  display:flex!important;
+  flex-direction:column!important;
+  width:min(93vw,560px)!important;
+  height:min(500px,calc(100dvh - 32px))!important;
+  min-height:0!important;
+  max-height:calc(100dvh - 32px)!important;
+  padding:34px 36px!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+.modal .guide-dialog>.eyebrow{flex:0 0 auto}
+.modal .guide-dialog h2{flex:0 0 auto;margin-bottom:18px}
+.modal .guide-dialog ol{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+  min-height:0;
+  margin:0;
+  padding:0;
+}
+.modal .guide-dialog li{
+  align-items:flex-start;
+  gap:14px;
+  margin:0;
+  line-height:1.38;
+}
+.modal .guide-dialog li>b{flex:0 0 30px}
+.modal .guide-dialog li>span{display:block;min-width:0}
+body.game-view-active>#game-view .game-dialog{
+  border:3px solid #000!important;
+  box-sizing:border-box!important;
+}
+body.game-view-active>#game-view .canvas-frame{
+  border-color:#fff;
+}
+body.game-view-active>#game-view .game-tip,
+body.game-view-active>#game-view .keyboard-tip{
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  padding:0 10px;
+}
