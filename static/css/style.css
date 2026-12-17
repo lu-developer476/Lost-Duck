@@ -1831,3 +1831,106 @@ body.game-view-active>#game-view .keyboard-tip strong {display:inline;text-align
   min-width: 30px !important;
   height: 30px !important;
 }
+
+
+/* Final visual parity: identical Guide geometry, centered Baby Otter controls,
+   Hero-inspired rolling hills, and the same dark canvas outline in both games. */
+#guide .guide-dialog,
+#guide-modal .guide-dialog {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  width: min(760px, calc(100vw - 40px)) !important;
+  height: min(520px, calc(100dvh - 40px)) !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 40px) !important;
+  margin: auto !important;
+  padding: 34px 42px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  border-radius: 28px !important;
+}
+#guide .guide-dialog > .eyebrow,
+#guide .guide-dialog > h2,
+#guide-modal .guide-dialog > .eyebrow,
+#guide-modal .guide-dialog > h2 {
+  width: 100% !important;
+  text-align: center !important;
+}
+#guide .guide-dialog > h2,
+#guide-modal .guide-dialog > h2 {
+  margin: 0 0 20px !important;
+  font-size: 42px !important;
+}
+#guide .guide-dialog > ol,
+#guide-modal .guide-dialog > ol {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#guide .guide-dialog > ol > li,
+#guide-modal .guide-dialog > ol > li {
+  display: grid !important;
+  grid-template-columns: 34px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 14px !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+}
+#guide .guide-dialog > ol > li > b,
+#guide-modal .guide-dialog > ol > li > b {
+  display: grid !important;
+  place-items: center !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+}
+
+/* Keep the inner canvas edge visibly consistent in both games. */
+body.game-view-active > #game-view .canvas-frame {
+  border: 4px solid #fff !important;
+}
+body.game-view-active > #game-view .canvas-frame canvas {
+  border: 3px solid #0d2942 !important;
+  border-radius: 13px !important;
+  box-sizing: border-box !important;
+}
+
+/* Baby Otter: center every HUD item and both action buttons inside the blue panel. */
+body.game-view-active > #game-view .game-hud {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(8px, 1.25vw, 18px) !important;
+  padding: 3px 48px 8px !important;
+  text-align: center !important;
+}
+body.game-view-active > #game-view .game-hud > * {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  text-align: center !important;
+}
+body.game-view-active > #game-view .game-hud p {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  margin: 0 !important;
+}
+body.game-view-active > #game-view .game-hud button {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
