@@ -2076,3 +2076,134 @@ body.game-view-active > #game-view .canvas-frame canvas {
   box-shadow: none !important;
   border-radius: 10px !important;
 }
+
+/* December 17: shared centered HUD, readable close controls, and full-width centered instructions. */
+body.game-view-active > #game-view .game-hud {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  align-content: center !important;
+  justify-content: center !important;
+  column-gap: clamp(9px, 1.35vw, 18px) !important;
+  row-gap: 6px !important;
+  width: 100% !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 4px 58px 7px !important;
+  color: #fff7e7 !important;
+  font-size: clamp(12px, .98vw, 15px) !important;
+  font-weight: 900 !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+}
+body.game-view-active > #game-view .game-hud > * {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: #fff7e7 !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+body.game-view-active > #game-view .game-hud > :not(button):not(#game-message) {
+  padding: 5px 9px !important;
+  border: 1px solid rgba(255,255,255,.2) !important;
+  border-radius: 9px !important;
+  background: rgba(255,255,255,.09) !important;
+}
+body.game-view-active > #game-view .game-hud #game-message {
+  display: block !important;
+  order: 20 !important;
+  flex: 1 0 100% !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #c6e9e8 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+body.game-view-active > #game-view .game-hud .pause-game,
+body.game-view-active > #game-view .game-hud .pause-button,
+body.game-view-active > #game-view .game-hud .restart-button {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 5px 11px !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  border-radius: 9px !important;
+  background: #285d7c !important;
+  color: #fff !important;
+  font: 900 12px/1.2 Nunito, sans-serif !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+body.game-view-active > #game-view .game-hud .pause-game {
+  font-size: 16px !important;
+}
+body.game-view-active > #game-view .game-tip,
+body.game-view-active > #game-view .keyboard-tip {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 6px auto 0 !important;
+  padding: 0 28px !important;
+  box-sizing: border-box !important;
+  color: #c6e9e8 !important;
+  font-size: clamp(10px, .9vw, 12px) !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+body.game-view-active > #game-view .keyboard-tip > strong {
+  color: #fff7e7 !important;
+}
+body.game-view-active > #game-view .game-dialog > .close,
+.modal .dialog > .close,
+dialog > .close {
+  position: absolute !important;
+  top: 9px !important;
+  right: 12px !important;
+  z-index: 60 !important;
+  display: grid !important;
+  place-items: center !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 2px solid #000 !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  color: #000 !important;
+  font: 900 30px/1 Arial, sans-serif !important;
+  text-align: center !important;
+  box-shadow: 0 2px 0 rgba(0,0,0,.3) !important;
+  cursor: pointer !important;
+}
+body.game-view-active > #game-view .game-dialog > .close:focus-visible,
+.modal .dialog > .close:focus-visible,
+dialog > .close:focus-visible {
+  outline: 3px solid #ffd34e !important;
+  outline-offset: 3px !important;
+}
+
