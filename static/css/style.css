@@ -1781,3 +1781,53 @@ body.game-view-active>#game-view .keyboard-tip {
   overflow-wrap:anywhere;
 }
 body.game-view-active>#game-view .keyboard-tip strong {display:inline;text-align:center}
+
+
+/* Guide dialog parity: identical dimensions and centered layout in both games. */
+.modal .guide-dialog {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  width: 760px !important;
+  max-width: calc(100vw - 40px) !important;
+  height: 520px !important;
+  min-height: 520px !important;
+  max-height: 520px !important;
+  padding: 34px 42px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  border-radius: 28px !important;
+}
+.modal .guide-dialog > .eyebrow,
+.modal .guide-dialog > h2 {
+  width: 100% !important;
+  text-align: center !important;
+}
+.modal .guide-dialog > h2 {
+  margin: 0 0 20px !important;
+  font-size: 42px !important;
+}
+.modal .guide-dialog > ol {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.modal .guide-dialog > ol > li {
+  display: grid !important;
+  grid-template-columns: 34px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 14px !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+}
+.modal .guide-dialog > ol > li > b {
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+}
