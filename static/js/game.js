@@ -135,6 +135,21 @@ function drawRiver(t){
    for(let x=425;x<=575;x+=30){ctx.beginPath();ctx.moveTo(x,HORIZON_Y);ctx.bezierCurveTo(x-12,210,x+12,270,x,315);ctx.stroke();}
    ctx.fillStyle='rgba(230,255,255,.25)';ctx.beginPath();ctx.ellipse(500,315,115,18,0,0,Math.PI*2);ctx.fill();
  }
+ // Hero-inspired river details: rounded green hills, reeds and lily pads.
+ ctx.fillStyle='rgba(126,190,137,.34)';
+ ctx.beginPath();ctx.moveTo(0,116);ctx.bezierCurveTo(105,77,205,95,300,116);ctx.lineTo(300,HORIZON_Y);ctx.lineTo(0,HORIZON_Y);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(1000,112);ctx.bezierCurveTo(900,74,820,94,735,113);ctx.lineTo(735,HORIZON_Y);ctx.lineTo(1000,HORIZON_Y);ctx.closePath();ctx.fill();
+ const drawReeds=(x,base,flip=1)=>{
+   ctx.save();ctx.translate(x,base);ctx.scale(flip,1);ctx.strokeStyle='rgba(53,133,87,.88)';ctx.lineWidth=4;ctx.lineCap='round';
+   for(let i=0;i<3;i++){const dx=(i-1)*9;ctx.beginPath();ctx.moveTo(dx,0);ctx.quadraticCurveTo(dx-8,-20,dx-4,-43-i*5);ctx.stroke();ctx.fillStyle='#9b7650';ctx.beginPath();ctx.ellipse(dx-4,-45-i*5,4,9,-.12,0,Math.PI*2);ctx.fill();}
+   ctx.restore();
+ };
+ drawReeds(35,HORIZON_Y+10,1);drawReeds(965,HORIZON_Y+10,-1);
+ const drawLily=(x,y,scale=1)=>{
+   ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.fillStyle='#45a96f';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,19,.28,Math.PI*2-.28);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#ff91a5';ctx.beginPath();ctx.arc(2,-3,5,0,Math.PI*2);ctx.fill();ctx.restore();
+ };
+ drawLily(92,245,.8);drawLily(910,365,.72);
  // Five perspective lanes retain their original coordinates and behavior.
  for(let boundary=0;boundary<4;boundary++){
    const topX=(laneX(boundary,HORIZON_Y)+laneX(boundary+1,HORIZON_Y))/2;
