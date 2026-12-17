@@ -97,6 +97,11 @@ function drawRiver(t){
    ctx.beginPath();ctx.arc(0,8,17,Math.PI,0);ctx.arc(18,0,22,Math.PI,0);ctx.arc(39,8,16,Math.PI,0);ctx.lineTo(55,16);ctx.lineTo(-17,16);ctx.closePath();ctx.fill();ctx.restore();
  };
  cloud(125,55,.9);cloud(610,95,.68);
+  // Rounded, layered hills repeat the soft silhouette language of the Hero.
+ ctx.fillStyle='rgba(137,198,145,.48)';
+ ctx.beginPath();ctx.moveTo(0,145);ctx.bezierCurveTo(72,105,154,94,248,143);ctx.bezierCurveTo(320,111,390,108,468,145);ctx.lineTo(0,145);ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(105,174,122,.34)';
+ ctx.beginPath();ctx.moveTo(532,145);ctx.bezierCurveTo(622,105,700,103,780,143);ctx.bezierCurveTo(855,91,944,98,1000,137);ctx.lineTo(1000,145);ctx.closePath();ctx.fill();
  const bank=ctx.createLinearGradient(0,95,0,HORIZON_Y);
  bank.addColorStop(0,'#a8d59a');bank.addColorStop(1,'#6eae79');
  ctx.fillStyle=bank;ctx.beginPath();ctx.moveTo(0,116);
