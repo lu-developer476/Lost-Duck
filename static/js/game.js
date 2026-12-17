@@ -99,6 +99,10 @@ ctx.fillStyle='rgba(240,143,117,.38)';ctx.beginPath();ctx.ellipse(34,-24,5,3,0,0
 ctx.fillStyle='#f2dfb8';ctx.beginPath();ctx.moveTo(4,-49);ctx.quadraticCurveTo(9,-59,16,-52);ctx.quadraticCurveTo(22,-57,25,-48);ctx.closePath();ctx.fill();
 ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-1,-18);ctx.quadraticCurveTo(-8,-22,-16,-18);ctx.stroke();
 ctx.fillStyle='#f39a42';ctx.beginPath();ctx.ellipse(-8,22,10,3.5,-.1,0,Math.PI*2);ctx.ellipse(13,22,10,3.5,.08,0,Math.PI*2);ctx.fill();
+// Feather grooves and soft rim lighting give the Hero duck a more dimensional finish.
+ctx.strokeStyle='rgba(164,126,72,.28)';ctx.lineWidth=1.35;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-27,-2);ctx.quadraticCurveTo(-13,-10,2,-5);ctx.moveTo(-24,5);ctx.quadraticCurveTo(-10,-1,4,5);ctx.moveTo(-19,11);ctx.quadraticCurveTo(-7,5,5,11);ctx.stroke();
+ctx.strokeStyle='rgba(255,255,255,.68)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(-5,-1,36,3.7,5.45);ctx.stroke();
+ctx.fillStyle='rgba(255,255,255,.24)';ctx.beginPath();ctx.ellipse(9,-53,8,3,-.5,0,Math.PI*2);ctx.fill();
 ctx.restore();
 }
 function object(o){
@@ -226,7 +230,11 @@ function drawRiver(t){
   ctx.restore();
  };
  bankPlant(28,245,1,.8);bankPlant(972,280,-1,.88);bankPlant(18,470,1,1.05);bankPlant(982,505,-1,1.1);
+ // Foreground depth shelf, glints and submerged color bands make the water feel volumetric.
+ const depthWash=ctx.createLinearGradient(0,150,0,GAME_HEIGHT);depthWash.addColorStop(0,'rgba(225,255,244,.08)');depthWash.addColorStop(.52,'rgba(18,112,139,.025)');depthWash.addColorStop(1,'rgba(7,55,83,.22)');ctx.fillStyle=depthWash;ctx.fillRect(0,HORIZON_Y,GAME_WIDTH,GAME_HEIGHT-HORIZON_Y);
+ for(let i=0;i<7;i++){const y=220+i*49,spread=95+i*42,phase=t*.00035+i*.9;ctx.strokeStyle=`rgba(238,255,249,${.12-i*.009})`;ctx.lineWidth=1.4+i*.22;ctx.beginPath();ctx.moveTo(500-spread,y+Math.sin(phase)*4);ctx.bezierCurveTo(500-spread*.45,y-7,500+spread*.45,y+7,500+spread,y+Math.cos(phase)*4);ctx.stroke();}
  ctx.fillStyle='rgba(241,255,247,.16)';ctx.beginPath();ctx.ellipse(500,545,420,34,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='rgba(7,57,78,.10)';ctx.beginPath();ctx.moveTo(0,530);ctx.quadraticCurveTo(220,498,420,535);ctx.quadraticCurveTo(710,575,1000,520);ctx.lineTo(1000,560);ctx.lineTo(0,560);ctx.closePath();ctx.fill();
  ctx.fillStyle=current.accent;ctx.globalAlpha=.23;ctx.fillRect(0,0,GAME_WIDTH,12);ctx.globalAlpha=1;
 }
 function updateHud(){const current=level(),duration=modeDuration();$('.score b').textContent=Math.floor(score);$('.rescue b').textContent=rescued;$('.rescue-goal').textContent=gameMode==='rescate'?' · ∞':gameMode==='coleccion'?' / 10':'';$('.timer b').textContent=duration?`${Math.max(0,Math.ceil((duration-elapsed)/1000))}s`:`${Math.floor(elapsed/60e3)}:${String(Math.floor(elapsed/1000)%60).padStart(2,'0')}`;$('.combo b').textContent=`x${combo}`;$('.level-name').textContent=gameMode==='oleadas'?`Oleada ${Math.min(5,Math.floor(elapsed/45000)+1)} / 5`:`Nivel ${levelNumber()}: ${current.name}`;$('.game-progress span').style.width=`${duration?Math.min(100,elapsed/duration*100):Math.min(100,(elapsed%45000)/450)}%`;}
