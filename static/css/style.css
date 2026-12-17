@@ -1981,3 +1981,98 @@ body.game-view-active>#game-view .keyboard-tip{
   text-overflow:clip!important;
   padding:0 10px;
 }
+
+/* December 17: fixed Guide header positions, shared game-frame outline, and clean turquoise canvas. */
+#guide .guide-dialog,
+#guide-modal .guide-dialog {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: 30px 54px minmax(0, 1fr) !important;
+  align-content: stretch !important;
+  justify-content: stretch !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  width: min(760px, calc(100vw - 40px)) !important;
+  height: min(520px, calc(100dvh - 40px)) !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 40px) !important;
+  margin: auto !important;
+  padding: 34px 42px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  border-radius: 28px !important;
+}
+#guide .guide-dialog > .eyebrow,
+#guide-modal .guide-dialog > .eyebrow {
+  grid-row: 1 !important;
+  align-self: start !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 30px !important;
+  text-align: center !important;
+}
+#guide .guide-dialog > h2,
+#guide-modal .guide-dialog > h2 {
+  grid-row: 2 !important;
+  align-self: start !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  height: 54px !important;
+  min-height: 54px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 54px !important;
+  font-size: 42px !important;
+  text-align: center !important;
+}
+#guide .guide-dialog > ol,
+#guide-modal .guide-dialog > ol {
+  grid-row: 3 !important;
+  align-self: stretch !important;
+  justify-self: stretch !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#guide .guide-dialog > ol > li,
+#guide-modal .guide-dialog > ol > li {
+  display: grid !important;
+  grid-template-columns: 34px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 14px !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+}
+#guide .guide-dialog > ol > li > b,
+#guide-modal .guide-dialog > ol > li > b {
+  display: grid !important;
+  place-items: center !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+}
+
+/* The rounded navy gameplay screen gets a black outside contour in both games. */
+body.game-view-active > #game-view .game-dialog {
+  border: 3px solid #000 !important;
+  box-sizing: border-box !important;
+}
+
+/* No blue stroke inside the turquoise canvas itself. */
+body.game-view-active > #game-view .canvas-frame canvas {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 10px !important;
+}
