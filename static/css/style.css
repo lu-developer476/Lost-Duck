@@ -2230,3 +2230,18 @@ body.game-view-active > #game-view .game-tip {
   padding: 0 8px !important;
   line-height: 1.2 !important;
 }
+
+
+/* December 17: compact restart control matching Baby Otter and no trailing instruction space. */
+body.game-view-active > #game-view .game-hud .restart-button {
+  display:inline-flex !important; flex:0 0 32px !important;
+  align-items:center !important; justify-content:center !important;
+  width:32px !important; min-width:32px !important; height:32px !important; min-height:32px !important;
+  margin:0 !important; padding:0 !important; border:1px solid rgba(255,255,255,.28) !important;
+  border-radius:9px !important; background:#ffd34e !important; color:#173a5e !important;
+  font:900 19px/1 Nunito,sans-serif !important; cursor:pointer !important;
+}
+body.game-view-active > #game-view .game-dialog { padding-bottom:0 !important; row-gap:0 !important; }
+body.game-view-active > #game-view .game-tip {
+  margin:0 !important; padding:0 !important; height:auto !important; min-height:0 !important; line-height:1.2 !important;
+}
